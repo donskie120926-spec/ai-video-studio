@@ -1,0 +1,3 @@
+__pycache__/
+# rebuilt by tools/finish_frames.py
+stories/*/frames/final/
