@@ -11,7 +11,7 @@ Status: DRAFT, for approval. Speaking times are estimates until the voices are r
 Wika: Taglish si Mia; halos purong Tagalog sina Tatay at Lola, bagay sa edad at probinsya nila.
 
 - **MIA**, 19. Basang buhok, dilaw na jacket. Matapang magsalita, takot sa loob.
-- **TATAY (Ramon)**, 42, ang edad niya noong namatay. Kupas na asul na polo, tuwalya sa balikat. Mahina at kalmado ang boses.
+- **TATAY (Ramon)**, 48, ang edad niya noong namatay. Kupas na asul na polo, tuwalya sa balikat. Mahina at kalmado ang boses.
 - **LOLA**, 70s. Pasahero, puting baro, payapa.
 - **NANAY**, 50s. Clip 6 lang, walang linya.
 
