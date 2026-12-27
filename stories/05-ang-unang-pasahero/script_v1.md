@@ -1,6 +1,6 @@
 # Episode 5: Ang Unang Pasahero · script v1 (wakas ng Season 1)
 
-60 s · 9:16 · Tagalog. Status: APRUBADO ang kuwento. Tapos na ang mga larawan at boses.
+60 s · 9:16 · Tagalog. Status: APRUBADO ang kuwento. Pelikula: out/episode5_v1.mp4.
 
 **Isang pangungusap:** Kapag sumakay ang bata, hindi na magigising si Elias, kaya kailangang malaman ni Mia kung sino ang bata at gamitin ang huling baryang iniwan ni Tatay.
 
@@ -34,7 +34,7 @@ Umaga sa ospital. Dumilat si Elias. Hawak ni Mia ang kamay niya.
 
 Bumusina ang jeep sa malayo. Umalis ito sa liwanag ng umaga, maaliwalas na ang langit.
 
-Huling kuha: sa waiting shed, may naiwang lumang barya sa upuan. Kumislap ito.
+Huling kuha: sa waiting shed, may naiwang lumang barya sa upuan. Kumislap ito. (Sa pelikula: ang bata ay naging liwanag at bumalik kay Elias.)
 
 **WAKAS NG SEASON 1**
 
