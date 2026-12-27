@@ -8,6 +8,7 @@ cv2.setNumThreads(1)
 OW, OH, FPS = 1080, 1920, 30
 HERE = os.path.dirname(os.path.abspath(__file__)); K = 1536/720
 F32 = np.float32
+FINALS = [f"{HERE}/../frames/final"]      # later episodes add their own folder
 sm = lambda a, b, x: (lambda q: q*q*(3-2*q))(np.clip((x-a)/(b-a), 0, 1))
 def ease(keys, t):      # [(time, value or tuple), ...] with smooth steps
     if t <= keys[0][0]: return np.array(keys[0][1], float)
@@ -22,7 +23,7 @@ def poly(shape, pts, blur=0):
 
 class Scene:
     def __init__(s, name, windows=(), solid=(), occ=(), vp=(360, 400), flow=1, speed=.8, blue=14, blobs=(), hand=None, hide=(), eyes=(), mouth=None, lamp=None, rain=1., signs=(), mode="flow", med=15):
-        im = cv2.imread(f"{HERE}/../frames/final/{name}.png")
+        im = cv2.imread(next(p for p in (f"{d}/{name}.png" for d in FINALS) if os.path.exists(p)))
         for q, o in signs: im = np.asarray(paint(Image.fromarray(im[..., ::-1]), [(x*K, y*K) for x, y in q], "ink", **o))[..., ::-1].copy()
         s.im = im.astype(F32); s.H, s.W = im.shape[:2]; sh = (s.H, s.W)
         s.vp = np.array(vp)*K; s.flow = flow; s.speed = speed; s.eyes = eyes; s.mouth = mouth; s.lamp = lamp; s.rain = rain

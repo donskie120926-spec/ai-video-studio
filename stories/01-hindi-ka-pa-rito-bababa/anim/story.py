@@ -10,6 +10,7 @@ NAMES = list(CUT)
 VO = [("tl_1_mia_bayad_po_A", 0, 1.35, .43, "mia"), ("tl_1_mia_bayad_po_A", 2.2, 5.48, 2.4, "mia"), ("2a_tatay_itago_mo_A", 0, 1.56, 10.15, "tatay"), ("2b_lola_bayad_A", 0, 2.76, 12.3, "lola"),
       ("tl_3a_mia_teka_A", 0, 3.23, 19.7, "mia"), ("tl_3b_mia_tay_para_A", 0, 2.27, 24.6, "mia"), ("tl_4a_mia_iniwan_A", .9, 5.95, 28.6, "mia"), ("4b_tatay_ulan_A", 0, 1.64, 35.2, "tatay"),
       ("tl_5a_mia_teka_ako_A", 0, 2.27, 41.9, "mia"), ("5b_tatay_hindi_ka_pa_A", 0, 3.23, 45.7, "tatay"), ("6_tatay_walang_bayad_A", 1.0, 3.97, 50.0, "tatay")]
+TAKES = f"{HERE}/../audio/takes"
 WT = json.load(open(f"{HERE}/../audio/word_timings.json"))
 GROUPS = {("tl_1_mia_bayad_po_A", 0): [2], ("tl_1_mia_bayad_po_A", 2.2): [1, 5], "2b_lola_bayad_A": [1, 3], "tl_3a_mia_teka_A": [4, 2], "tl_3b_mia_tay_para_A": [2, 2], "tl_4a_mia_iniwan_A": [5, 2, 5], "tl_5a_mia_teka_ako_A": [1, 2], "5b_tatay_hindi_ka_pa_A": [5, 1], "6_tatay_walang_bayad_A": [2, 3]}
 KEY = {"patay.", "Itago", "bababa...", "anak.", "Para", "Para!", "para!", "kami,", "pababain?", "ulan.", "ako", "bayad...", "na!"}
@@ -35,7 +36,7 @@ def track(who=None):
     o = np.zeros(int(D*48000), F32)
     for f, s, e, at, w in VO:
         if who and w != who: continue
-        a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{HERE}/../audio/takes/{f}.mp3", "-f", "f32le", "-ac", "1", "-ar", "48000", "-"], capture_output=True, check=True).stdout, F32)
+        a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{TAKES}/{f}.mp3", "-f", "f32le", "-ac", "1", "-ar", "48000", "-"], capture_output=True, check=True).stdout, F32)
         c = a[int(s*48000):int(e*48000)].copy(); n = 960; c[:n] *= np.linspace(0, 1, n); c[-n:] *= np.linspace(1, 0, n); r = abs(c) > abs(c).max()*.08; c *= .11/np.sqrt((c[r]**2).mean()); i = int(at*48000); o[i:i+len(c)] += c
     return o
 def openness(who):
