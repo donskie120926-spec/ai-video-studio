@@ -1,0 +1,51 @@
+# Upload package: Hindi Ka Pa Rito Bababa
+
+Kopyahin lang ang nasa loob ng bawat kahon.
+
+## EPISODE 1
+**Video:** `01-hindi-ka-pa-rito-bababa/out/episode1_v2.mp4` · **Cover:** `upload/ep1_thumbnail.jpg`
+
+**Title (YouTube Shorts)**
+```
+Hindi Tinanggap ng Drayber ang Bayad Ko | Hindi Ka Pa Rito Bababa Ep. 1
+```
+**Caption (TikTok, Reels, Facebook)**
+```
+Nakasakay siya sa jeep ng tatay niya. Sampung taon na itong patay. 🚌🌧️
+
+Hindi Ka Pa Rito Bababa · Episode 1
+Ginawa sa tulong ng AI. Kathang-isip lamang.
+
+#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #Jeepney
+```
+**Pinned comment**
+```
+Kaninong kamay ang nag-abot ng barya? 👀 Hulaan mo bago lumabas ang Episode 2.
+```
+
+## EPISODE 2
+**Video:** `02-sino-ang-nagbayad/out/episode2_v2.mp4` · **Cover:** `upload/ep2_thumbnail.jpg`
+
+**Title (YouTube Shorts)**
+```
+May Nagbayad Para Mabuhay Ako | Hindi Ka Pa Rito Bababa Ep. 2
+```
+**Caption (TikTok, Reels, Facebook)**
+```
+Nakauwi si Mia. Pero nawala ang barya sa palad niya, at ayaw magising ni Nanay. 🌧️
+
+Hindi Ka Pa Rito Bababa · Episode 2: Sino ang Nagbayad?
+Ginawa sa tulong ng AI. Kathang-isip lamang.
+
+#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #PamilyangPilipino
+```
+**Pinned comment**
+```
+Kung ikaw si Mia, uupo ka ba sa puwesto ng drayber? 🚌 Sagot sa Episode 3.
+```
+
+## Bago pindutin ang Post
+1. Piliin ang cover na nasa itaas.
+2. **TikTok:** buksan ang AI-generated content label. **YouTube:** may tanong tungkol sa altered content; hindi kasama sa kailangang i-disclose ang halatang animation. **Facebook at Instagram:** gamitin ang AI label kung lumabas ang opsyon.
+3. Ilagay ang dalawa sa iisang playlist: "Hindi Ka Pa Rito Bababa".
+4. I-post ang Episode 1, tapos ang Episode 2 kinabukasan. Ilagay sa comment ng Episode 1 na lumabas na ang Episode 2.
