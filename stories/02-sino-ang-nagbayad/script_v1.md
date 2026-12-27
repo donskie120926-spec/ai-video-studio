@@ -1,6 +1,6 @@
 # Episode 2: Sino ang Nagbayad? · script v1
 
-60 s · 9:16 · Tagalog. Status: DRAFT, para sa approval. Tantiya pa lang ang oras ng mga linya.
+60 s · 9:16 · Tagalog. Status: APRUBADO ang kuwento. Tantiya pa lang ang oras ng mga linya.
 
 **Isang pangungusap:** Gustong iuwi ni Mia si Nanay, pero nagbayad na ito, kaya kailangang aminin ni Tatay ang sampung taong lihim.
 
@@ -50,6 +50,11 @@ Bumaba siya sa liwanag at naglaho. Magkayakap ang mag-ina. Biglang **umandar ang
 ## Mga larawan
 **Magagamit ulit (libre):** jeep sa hamog, salamin ni Tatay, paglingon ni Tatay, loob ng jeep na may liwanag, waiting shed, galit na mukha ni Mia, kamay na may barya.
 
-**Bago (mga 8):** nakasubsob si Nanay at walang lamang palad; si Nanay sa bintana ng jeep; si Mia sa ulan sa estribo; Nanay at Mia, magkaharap; batang kamay at kamay ni Tatay; tuwalya sa manibela; yakap ng mag-ina; manibelang walang tao.
+**Bago (5 lang, pinagsama para makatipid):**
+1. Ospital: nakasubsob si Nanay sa gilid ng kama, walang lamang palad ni Mia (hook; dalawang kuha mula sa isang larawan)
+2. Si Mia sa ulan sa tabi ng jeep, si Nanay sa loob ng bintana (habulan at pag-akyat)
+3. Nanay at Mia, magkaharap sa loob ng jeep (usapan; uulitin sa dulo)
+4. Batang kamay na may barya at kamay ni Tatay, lumang alaala (reveal)
+5. Manibelang walang tao, nakasabit ang tuwalya (cliffhanger)
 
-**Boses:** 1 bagong boses (Nanay); parehong boses sina Mia at Tatay.
+**Boses:** Nanay = Janice (Filipino Storyteller); parehong boses sina Mia at Tatay. Isang take bawat linya.
