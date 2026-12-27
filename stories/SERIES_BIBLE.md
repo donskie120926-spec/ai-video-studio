@@ -13,6 +13,7 @@ ANIMADONG PINOY TALES · 9:16 · 60 s bawat episode · Tagalog · Cinematic Stor
 | **TATAY (Ramon)**, 48 | Maikling itim na buhok na may uban sa gilid, manipis na bigote, kupas na asul na polo, puting tuwalya sa balikat | Tahimik, kalmado, nagtatago ng luha | Makauwi nang ligtas ang mag-ina niya |
 | **NANAY**, 50s | Itim na buhok na may uban, nakapusod, maroon na blusa | Malambing, matigas ang loob pagdating sa anak | Mabuhay si Mia |
 | **LOLA**, 70s | Puting buhok na nakapusod, puting baro | Payapa | Makatawid (tapos na sa Ep 1) |
+| **BINATA** (wala pang pangalan), 21 | Magulong itim na buhok, peklat sa kaliwang kilay at pisngi, berdeng jacket, abong T-shirt, hawak ang itim na helmet, tuwalya ni Tatay sa balikat | Mabait, malungkot ang ngiti | (sasagutin sa Ep 4) |
 
 ## Mga lugar
 - **Jeep, loob:** pulang upuan, dalawahan ang upuan sa harap, walang hati ang windshield, dilaw na ilaw sa kisame, sampaguita sa salamin.
@@ -46,4 +47,4 @@ ANIMADONG PINOY TALES · 9:16 · 60 s bawat episode · Tagalog · Cinematic Stor
 |---|---|---|---|
 | 1 | Hindi Ka Pa Rito Bababa | Bakit ayaw ni Tatay tanggapin ang bayad? | Kaninong kamay ang nag-abot ng barya? |
 | 2 | Sino ang Nagbayad? | Si Nanay. At si Tatay, sampung taon na ang nakalipas | Sino ang magmamaneho ng jeep? |
-| 3 (draft) | Sino ang Magmamaneho? | Isang binata. Sampung taon nang bayad ni Tatay ang pamasahe ng mag-ina | Sino ang kasama ni Mia sa motor? |
+| 3 | Sino ang Magmamaneho? | Isang binata. Sampung taon nang bayad ni Tatay ang pamasahe ng mag-ina | Sino ang kasama ni Mia sa motor? |

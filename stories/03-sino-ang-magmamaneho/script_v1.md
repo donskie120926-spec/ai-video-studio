@@ -1,6 +1,6 @@
 # Episode 3: Sino ang Magmamaneho? · script v1
 
-60 s · 9:16 · Tagalog. Status: DRAFT, hihintayin ang OK. Tantiya pa lang ang oras ng mga linya.
+60 s · 9:16 · Tagalog. Status: APRUBADO at tapos na (out/episode3_v1.mp4). Sa pelikula, umiilaw ang tuwalya sa halip na dumulas.
 
 **Isang pangungusap:** Kailangan ng jeep ng bagong drayber at si Nanay ang tinatawag nito, kaya kailangang patunayan ni Mia na matagal nang bayad ang pamasahe nila.
 
