@@ -1,6 +1,6 @@
 # Episode 4: Sino ang Kasama Ko? · script v1
 
-60 s · 9:16 · Tagalog. Status: approved ang kuwento, tapos ang video v1 (hinihintay ang OK).
+60 s · 9:16 · Tagalog. Status: approved ang kuwento, tapos ang video v1 (final, aprubado).
 
 **Isang pangungusap:** Gustong malaman ni Mia kung sino ang binata, pero ito mismo ang humiling na makalimutan siya, kaya kailangan niyang balikan ang gabi ng aksidente.
 

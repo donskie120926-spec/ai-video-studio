@@ -65,6 +65,27 @@ Ginawa sa tulong ng AI. Kathang-isip lamang.
 Sino ang binatang may helmet? 👀 Balikan ang Episode 1, may bakas siya roon.
 ```
 
+## EPISODE 4
+**Video:** `04-sino-ang-kasama-ko/out/episode4_v1.mp4` · **Cover:** `upload/ep4_thumbnail.jpg`
+
+**Title (YouTube Shorts)**
+```
+Bakit May Pangalan Ko ang Helmet Mo? | Hindi Ka Pa Rito Bababa Ep. 4
+```
+**Caption (TikTok, Reels, Facebook)**
+```
+Isa lang ang helmet nila noong gabing 'yon. At ibinigay niya ito. 🏍️🌧️
+
+Hindi Ka Pa Rito Bababa · Episode 4: Sino ang Kasama Ko?
+Ginawa sa tulong ng AI. Kathang-isip lamang.
+
+#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #MagHelmetPalagi
+```
+**Pinned comment**
+```
+Pasasakayin mo ba ang bata, o ililigtas mo si Elias? 💔 Sagot sa Episode 5.
+```
+
 ## Bago pindutin ang Post
 1. Piliin ang cover na nasa itaas.
 2. **TikTok:** buksan ang AI-generated content label. **YouTube:** may tanong tungkol sa altered content; hindi kasama sa kailangang i-disclose ang halatang animation. **Facebook at Instagram:** gamitin ang AI label kung lumabas ang opsyon.
