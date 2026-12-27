@@ -13,7 +13,7 @@ ANIMADONG PINOY TALES · 9:16 · 60 s bawat episode · Tagalog · Cinematic Stor
 | **TATAY (Ramon)**, 48 | Maikling itim na buhok na may uban sa gilid, manipis na bigote, kupas na asul na polo, puting tuwalya sa balikat | Tahimik, kalmado, nagtatago ng luha | Makauwi nang ligtas ang mag-ina niya |
 | **NANAY**, 50s | Itim na buhok na may uban, nakapusod, maroon na blusa | Malambing, matigas ang loob pagdating sa anak | Mabuhay si Mia |
 | **LOLA**, 70s | Puting buhok na nakapusod, puting baro | Payapa | Makatawid (tapos na sa Ep 1) |
-| **BINATA** (wala pang pangalan), 21 | Magulong itim na buhok, peklat sa kaliwang kilay at pisngi, berdeng jacket, abong T-shirt, hawak ang itim na helmet, tuwalya ni Tatay sa balikat | Mabait, malungkot ang ngiti | (sasagutin sa Ep 4) |
+| **ELIAS**, 21 | Magulong itim na buhok, peklat sa kaliwang kilay at pisngi, berdeng jacket, abong T-shirt, hawak ang itim na helmet, tuwalya ni Tatay sa balikat | Mabait, malungkot ang ngiti | Makauwi si Mia nang hindi sinisisi ang sarili |
 
 ## Mga lugar
 - **Jeep, loob:** pulang upuan, dalawahan ang upuan sa harap, walang hati ang windshield, dilaw na ilaw sa kisame, sampaguita sa salamin.
@@ -49,5 +49,6 @@ ANIMADONG PINOY TALES · 9:16 · 60 s bawat episode · Tagalog · Cinematic Stor
 | 2 | Sino ang Nagbayad? | Si Nanay. At si Tatay, sampung taon na ang nakalipas | Sino ang magmamaneho ng jeep? |
 | 3 | Sino ang Magmamaneho? | Isang binata. Sampung taon nang bayad ni Tatay ang pamasahe ng mag-ina | Sino ang kasama ni Mia sa motor? |
 | 4 | Sino ang Kasama Ko? | Si Elias, kababata ni Mia. Ibinigay niya ang nag-iisang helmet | Makakasakay ba ang unang pasahero? |
+| 5 (draft, wakas ng Season 1) | Ang Unang Pasahero | Ang bata ay si Elias mismo. Barya ni Tatay ang nagbayad para makauwi siya | Kaninong barya ang naiwan sa shed? |
 
 **Mula Episode 4:** ang binata ay si **Elias**, kababata ni Mia. May nakasulat na MIA sa helmet niya. Buhay pa ang katawan niya sa ospital. Kapag may sumakay na unang pasahero, hindi na siya makakabalik. Ang unang pasahero ay batang lalaking mga 7 taong gulang, may lumang barya at bag.
