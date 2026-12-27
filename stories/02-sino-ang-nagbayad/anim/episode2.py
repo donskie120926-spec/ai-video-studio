@@ -20,9 +20,23 @@ def rt(t):
     if t < RB: return p+.02*(t-RS-1.1)
     q = t-RB; b = p+.02*(RB-RS-1.1)-(q*q/2 if q < .9 else .405+(q-.9)*.9)
     return b if t < CUT["hold"] else b+(t-CUT["hold"])*1.9
+JAW = ("jaw", 258, 767, -12, 14.5)       # Mia's shout in profile: the whole jaw closes, not only the lip line
+_lips = Scene.lips
+def lips(s, mx, my, e, o):
+    if e[0] != "jaw": return _lips(s, mx, my, e, o)
+    _, x, y, deg, h = e; L = s.local(mx, my, x, y, 60, deg, 60)
+    if L is None: return
+    sl, u, v, c, q = L; w = sm(-58, -15, u)*(1-sm(26, 70, u)); o = 1-(1-min(o, 1.))*w; cut = 2*h*(1-o); vn = -h+2*h*o      # upper lip stays, lower lip and chin rise
+    v2 = np.where(v <= -h, v, np.where(v <= vn, -h+(v+h)/np.maximum(o, .05), v+cut*(1-sm(48, 132, v)))); s.back(mx, my, x, y, sl, u, v2, c, q)
+Scene.lips = lips
+def noteeth(im, a):                    # the teeth go into shadow as the mouth closes
+    if a < .02: return im
+    x0, y0, x1, y1 = [int(v*K) for v in (238, 742, 278, 792)]; p = im[y0:y1, x0:x1]; Y, X = np.mgrid[y0:y1, x0:x1].astype(F32)/K
+    m = poly((y1-y0, x1-x0), [(a_-x0/K, b_-y0/K) for a_, b_ in MOUTH], 1.2)*np.clip((p.min(2)-80)/30, 0, 1)*np.clip((p.min(2)/(p.max(2)+1)-.6)/.12, 0, 1); m = cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5))), (0, 0), .8)[..., None]*F32(a); im[y0:y1, x0:x1] = p*(1-m)+np.array([34, 28, 66], F32)*m; return im
+MOUTH = [(244, 756), (258, 750), (270, 746.5), (271.5, 756), (271, 772), (273, 780), (262, 784), (245, 786), (241.5, 778)]
 def mk(n):
     if n == "d1": return Scene("d1", mode="still", windows=[[(0, 118), (148, 118), (152, 488), (0, 498)]], rain=.6, blobs=[(500, 520, 150, 330), (330, 610, 80, 55), (190, 880, 190, 200)], eyes=[(412, 393, 13, 8, 5.5, 6, 6, .7), (466, 393, 18, -4, 6.5, 7, 7, .8)], mouth=(457, 448, 12, 3, 2.4, 4, 24))
-    if n == "d2": return Scene("d2", mode="still", windows=[FULL], solid=[[(200, 320), (640, 60), (720, 40), (720, 380), (480, 480), (230, 545)]], rain=1.1, blobs=[(150, 800, 150, 230), (440, 560, 60, 130), (560, 290, 130, 150), (90, 800, 70, 110)], eyes=[(497, 292, 15, -8, 4.5, 6, 7, .8), (553, 275, 19, -8, 6, 7, 7, .8)], mouth=(258, 766, 19, -28, 19, 19, 45))
+    if n == "d2": return Scene("d2", mode="still", windows=[FULL], solid=[[(200, 320), (640, 60), (720, 40), (720, 380), (480, 480), (230, 545)]], rain=1.1, blobs=[(150, 800, 150, 230), (440, 560, 60, 130), (560, 290, 130, 150), (90, 800, 70, 110)], eyes=[(497, 292, 15, -8, 4.5, 6, 7, .8), (553, 275, 19, -8, 6, 7, 7, .8)], mouth=JAW)
     if n == "d3": return Scene("d3", windows=[[(0, 180), (125, 205), (125, 632), (0, 642)], [(172, 196), (468, 258), (468, 612), (175, 630)], [(497, 262), (638, 296), (638, 612), (497, 612)], [(660, 300), (720, 312), (720, 612), (660, 612)]], occ=[[(40, 296), (345, 296), (345, 645), (40, 645)], [(370, 325), (665, 325), (665, 645), (370, 645)]], hide=[[(40, 296), (345, 296), (345, 645), (40, 645)], [(370, 325), (665, 325), (665, 645), (370, 645)]],
         vp=(-260, 440), speed=.55, blobs=[(190, 560, 170, 330), (550, 640, 170, 340), (460, 570, 95, 80), (600, 470, 45, 110)], eyes=[(290, 458, 13, -10, 6, 8, 7, .8), (434, 466, 17, 6, 8, 9, 7, .8)], mouth=(295, 521, 16, -4, 2, 2.2, 34))
     if n == "d4": return Scene("d4", mode="still", windows=[FULL], rain=.5, blobs=[(290, 560, 190, 210), (450, 850, 170, 160), (60, 700, 60, 200)])
@@ -76,9 +90,9 @@ def shot(t, i):
     if n == "fog":
         s = scene("c6x"); f = fogjeep(s, t, C((330, 690, 640, 0), (300, 710, 470, .3)), 3.45, .84); warm = -.25
     if n == "run":
-        s = scene("d2"); bl = blinks(t, (7.9,), .24); nb = blinks(t, (8.5, 10.1), .34); rr = 1-sm(6.9, 7.6, t); st_ = abs(np.sin(t*8.5))
+        s = scene("d2"); bl = blinks(t, (7.9,), .24); nb = blinks(t, (8.5, 10.1), .34); rr = 1-sm(6.9, 7.6, t); st_ = abs(np.sin(t*8.5)); mo = min(1., .27+.05*br(1.5)+.85*mia)
         cam = ease([(6.2, (268, 800, 500, 1.2)), (7.6, (292, 770, 520, .4)), (9.3, (430, 480, 560, 0)), (10.7, (436, 455, 530, -.4))], t)
-        f = s.frame(t, cam, [(2.5*np.sin(t*8.5)*rr+.6*w(15), (7*st_-3)*rr+1.8*br(1.5)-2.5*mia), (.6*w(16, 1.5), 3*st_*rr+.6*w(17, 1.5)), (.8*w(18, .5), 1.4*br(3.2)), (3*np.sin(t*2.7), 2*st_*rr)], [nb, nb], mouth=.45+.62*mia, gain=lamp, shake=1.+1.6*rr, over=.12, post=lambda im, t: tear(glow(im, 620, 118, 120, (255, 190, 90), .06), [(556, 284), (562, 305), (556, 335), (548, 362)], (t-8.7)/2., 2.3))
+        f = s.frame(t, cam, [(2.5*np.sin(t*8.5)*rr+.6*w(15), (7*st_-3)*rr+1.8*br(1.5)-2.5*mia), (.6*w(16, 1.5), 3*st_*rr+.6*w(17, 1.5)), (.8*w(18, .5), 1.4*br(3.2)), (3*np.sin(t*2.7), 2*st_*rr)], [nb, nb], mouth=mo, gain=lamp, shake=1.+1.6*rr, over=.12, post=lambda im, t: tear(glow(noteeth(im, 1-sm(.4, .75, mo)), 620, 118, 120, (255, 190, 90), .06), [(556, 284), (562, 305), (556, 335), (548, 362)], (t-8.7)/2., 2.3))
     if n in ("mir", "stop"):
         s = scene("c4b"); a = n == "mir"; bl = blinks(t, (10.95, 13.1, 34.9, 36.6), .28); e = 0 if a else .30*sm(36.6, 37, t); j = sm(11.05, 11.25, t) if a else 0
         f = s.frame(t, C((360, 640, 690, 0), (364, 600, 580, .4)) if a else C((362, 620, 640, 0), (366, 585, 520, -.5)), [((6*np.sin(t*2.4)+3*w(34))*(1 if a else 1-.8*sm(RS, RS+1, t)), (1.2 if a else .8)*br(2.6)-1.5*tat)], [max(bl, e)]*2, gain=lamp*(1+.10*j if a else 1), shake=1.1 if a else 1-.8*sm(RS-.2, RS+.7, t), tr=rt(t), tv=rt(t), post=None if a else lambda im, t: tear(im, [(484, 516), (487, 545), (487, 585), (484, 604)], (t-34.6)/2.3, 3.2))
@@ -98,7 +112,7 @@ def shot(t, i):
     if n in ("plead", "ask"):
         s = scene("c4a"); a = n == "plead"; bl = blinks(t, (21.3, 23.6, 28.9, 31.4), .24); tr = .8*np.sin(t*41)*max(0, w(91, 1.3)); z = t-21.4 if a else t-28.7
         post = lambda im, t: tear(tear(im, [(506, 412), (512, 455), (512, 520), (506, 585), (496, 618)], z/2.3, 3.4), [(322, 412), (318, 460), (322, 520), (344, 582)], (z-.9)/2.2, 3.2)
-        f = s.frame(t, C((352, 640, 690, 0), (358, 620, 640, -.5)) if a else C((338, 618, 646, .4), (336, 600, 596, -.4)), [(1.5*w(92, .9)+tr, 2.2*br(2.)-2.5*mia+tr), (3.5*np.sin(t*1.7), 0), (0, 3*br(2.))], [bl, bl], mouth=.10+1.*mia, gain=lamp, shake=1.4, post=post); f = sweep(f, t, 22.6, 1.1, a=.6)
+        f = s.frame(t, C((352, 640, 690, 0), (358, 620, 640, -.5)) if a else C((338, 618, 646, .4), (336, 600, 596, -.4)), [(1.5*w(92, .9)+tr, 2.2*br(2.)-2.5*mia+tr), (3.5*np.sin(t*1.7), 0), (0, 3*br(2.))], [bl, bl], mouth=.34+.74*mia, gain=lamp, shake=1.4, post=post); f = sweep(f, t, 22.6, 1.1, a=.6)
     if n == "shed":
         s = scene("c3a"); bl = blinks(t, (25.2,), .24)
         f = s.frame(t, C((400, 560, 560, 0), (372, 560, 500, -.4)), [(3*k+.8*w(71, .6), 1.5*br(2.6)), (1.6*np.sin(t*1.8), 0), (.6*w(72, 1.4), .9*w(73, 1.2))], [bl], mouth=.4, gain=lamp, tv=.15+.6*k, post=lambda im, t: glow(im, 520, 560, 95+40*k, (255, 176, 70), .30+.30*k))
