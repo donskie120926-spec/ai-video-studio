@@ -42,7 +42,7 @@ class Scene:
         for r in (3, 8, 20, 50, 120):
             q = 10.**-(3*np.log2(r)); acc += cv2.GaussianBlur(num, (0, 0), r)*q; aw += cv2.GaussianBlur(den, (0, 0), r)*q
         s.plate = cv2.resize(acc/np.maximum(aw, 1e-20)[..., None], (s.W, s.H), interpolation=cv2.INTER_CUBIC)
-        s.mode = mode
+        s.mode = mode; s.paint = False
         s.drops = np.clip(s.im-cv2.medianBlur(im, 15).astype(F32)-6, 0, 90)*.55
         if mode == "pan": s.plate = np.where(cv2.erode((g > .97).astype(np.uint8), np.ones((5, 5)))[..., None] > 0, s.im, s.plate)
         if mode == "crawl":
@@ -81,6 +81,9 @@ class Scene:
         if s.mode == "crawl": o = int(tr*60*K) % s.H; dr = np.roll(dr, o, 0)
         ra = s.rainlayer(tr) if s.rain else 0.
         src = s.view(t if tv is None else tv)+dr+ra; np.clip(src, 0, 255, src); src = s.im*(1-s.glass)+src*s.glass+(ra*F32(over) if over else 0)
+        if s.paint:
+            for e, b in zip(s.eyes, blink):
+                if b > .03: s.paintlid(src, e, float(b))
         if post: src = post(src, t)
         cx, cy, w, rot = cam; cx += shake*.9*wob(t, 1, 1.1); cy += shake*(1.3*wob(t, 2, 1.3)+.35*np.sin(t*47)*max(0, wob(t, 3, .8))); rot += .16*shake*wob(t, 4, .8)
         z = w*K/OW; c, q = np.cos(np.radians(rot))*z, np.sin(np.radians(rot))*z
@@ -92,7 +95,7 @@ class Scene:
         up = lambda a: cv2.warpAffine(np.asarray(a, F32), np.array([[4, 0, 0], [0, 4, 0]], F32), (OW, OH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         mx, my = up(mx-dx), up(my-dy)
         for e, b in zip(s.eyes, blink):
-            if b > .01: s.lid(mx, my, e, b)
+            if b > .01 and not s.paint: s.lid(mx, my, e, b)
         if s.mouth and abs(mouth-1) > .01: s.lips(mx, my, s.mouth, mouth)
         o = cv2.remap(src, mx, my, cv2.INTER_CUBIC if z < 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         return np.clip(o, 0, 255)*gain
@@ -109,6 +112,19 @@ class Scene:
         sl, u, v, c, q = L; k = np.clip(1-(u/hw)**2, 0, 1); k2 = np.clip(1.25-abs(u/hw), 0, .25)*4; k2 = k2*k2*(3-2*k2)
         vt = -ht*k+lash; vb = hb*k+lash*.4; vl = vt+b*np.maximum(vb-vt, 0)*k2; v0 = -ht*k-skin
         v = np.where((v > v0) & (v < vl), v0+(v-v0)*(vt-v0)/np.maximum(vl-v0, 1e-3), v); s.back(mx, my, x, y, sl, u, v, c, q)
+    def paintlid(s, im, e, b):   # a painted eyelid (skin above blends to skin below) with a lash line on its edge
+        x, y, hw, deg, ht, hb, skin, lash = e; R = max(hw*1.5, ht+skin, hb+8)+8; x0, y0, x1, y1 = [int(q*K) for q in (x-R, y-R, x+R, y+R)]; Y, X = np.mgrid[y0:y1, x0:x1].astype(F32)/K; c, q = np.cos(np.radians(deg)), np.sin(np.radians(deg)); X -= x; Y -= y; u = X*c+Y*q; v = -X*q+Y*c
+        key = (x, y)
+        if not hasattr(s, "tone"): s.tone = {}
+        if key not in s.tone:
+            p = cv2.GaussianBlur(s.im[y0:y1, x0:x1], (0, 0), 2); l = p.sum(2); t = []
+            for m in ((v < -ht-skin*.25) & (v > -ht-skin) & (abs(u) < hw*.8), (v > hb+2.5) & (v < hb+8) & (abs(u) < hw*.8)):
+                z = m & (l >= np.percentile(l[m], 45)) & (l <= np.percentile(l[m], 92)); t.append(np.median(p[z], axis=0))
+            s.tone[key] = t
+        up, lo = s.tone[key]; w = hw*1.06; k = np.sqrt(np.clip(1-(u/w)**2, 0, 1)); top = -(ht+lash*2.2)*k-.6; bot = (hb+1.2)*k+.4; cl = np.clip(1-(u/hw)**2, 0, 1); edge = top+(bot-top)*b if b < .97 else bot
+        in_ = np.clip((v-top)*1.1+.3, 0, 1)*np.clip((edge-v)*1.1+.3, 0, 1)*np.clip((w-abs(u))*.7, 0, 1); g = np.clip((v+ht)/(ht+hb), 0, 1)[..., None]; col = (up*(1-g)+lo*g)*(1-.10*np.exp(-((v-edge)/(hb*.5))**2))[..., None]
+        line = (hb*.74*cl if b >= .97 else np.minimum(edge, hb*.74*cl)); th = hw*.062*(.35+.65*cl); ln = np.clip((th-abs(v-line))*1.4+.4, 0, 1)*np.clip((hw*1.02-abs(u))*.8, 0, 1)*min(1, b*4)
+        sl = np.s_[y0:y1, x0:x1]; a = (cv2.GaussianBlur(in_.astype(F32), (0, 0), .8)*min(1, b*6))[..., None]; o = im[sl]*(1-a)+col.astype(F32)*a; a = (ln*.92).astype(F32)[..., None]; im[sl] = o*(1-a)+(up*.16+np.array([14, 10, 16])).astype(F32)*a
     def lips(s, mx, my, e, o):    # e = (x, y, half width, tilt, upper lip above centre, lower lip below, chin distance)
         x, y, hw, deg, a, b, D = e; L = s.local(mx, my, x, y, hw, deg, D)
         if L is None: return
