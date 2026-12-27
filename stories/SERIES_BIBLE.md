@@ -46,4 +46,4 @@ ANIMADONG PINOY TALES · 9:16 · 60 s bawat episode · Tagalog · Cinematic Stor
 |---|---|---|---|
 | 1 | Hindi Ka Pa Rito Bababa | Bakit ayaw ni Tatay tanggapin ang bayad? | Kaninong kamay ang nag-abot ng barya? |
 | 2 | Sino ang Nagbayad? | Si Nanay. At si Tatay, sampung taon na ang nakalipas | Sino ang magmamaneho ng jeep? |
-| 3 | Sino ang Magmamaneho? | (isusulat pa) | |
+| 3 (draft) | Sino ang Magmamaneho? | Isang binata. Sampung taon nang bayad ni Tatay ang pamasahe ng mag-ina | Sino ang kasama ni Mia sa motor? |
