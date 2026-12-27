@@ -21,7 +21,7 @@ def poly(shape, pts, blur=0):
     return (cv2.GaussianBlur(m, (0, 0), blur) if blur else m).astype(F32)/255
 
 class Scene:
-    def __init__(s, name, windows=(), solid=(), occ=(), vp=(360, 400), flow=1, speed=.8, blue=14, blobs=(), hand=None, hide=(), eyes=(), mouth=None, lamp=None, rain=1., signs=()):
+    def __init__(s, name, windows=(), solid=(), occ=(), vp=(360, 400), flow=1, speed=.8, blue=14, blobs=(), hand=None, hide=(), eyes=(), mouth=None, lamp=None, rain=1., signs=(), mode="flow", med=15):
         im = cv2.imread(f"{HERE}/../frames/final/{name}.png")
         for q, o in signs: im = np.asarray(paint(Image.fromarray(im[..., ::-1]), [(x*K, y*K) for x, y in q], "ink", **o))[..., ::-1].copy()
         s.im = im.astype(F32); s.H, s.W = im.shape[:2]; sh = (s.H, s.W)
@@ -42,7 +42,13 @@ class Scene:
         for r in (3, 8, 20, 50, 120):
             q = 10.**-(3*np.log2(r)); acc += cv2.GaussianBlur(num, (0, 0), r)*q; aw += cv2.GaussianBlur(den, (0, 0), r)*q
         s.plate = cv2.resize(acc/np.maximum(aw, 1e-20)[..., None], (s.W, s.H), interpolation=cv2.INTER_CUBIC)
+        s.mode = mode
         s.drops = np.clip(s.im-cv2.medianBlur(im, 15).astype(F32)-6, 0, 90)*.55
+        if mode == "pan": s.plate = np.where(cv2.erode((g > .97).astype(np.uint8), np.ones((5, 5)))[..., None] > 0, s.im, s.plate)
+        if mode == "crawl":
+            hp = np.clip(s.im-cv2.medianBlur(im, 41).astype(F32)-7, 0, 255); hp *= (hp.max(2, keepdims=True) > 14); hp = cv2.GaussianBlur(hp, (0, 0), .7)*s.glass; s.drops = hp; s.plate = s.im-hp
+        if mode in ("still", "pan"): s.drops = np.zeros((1, 1, 3), F32)
+        if mode == "still": s.plate = s.im
         # smooth body weights: (centre x, y, radius x, y)
         y, x = np.mgrid[0:s.H:4, 0:s.W:4].astype(F32)/K
         s.wts = [np.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2)**1.5) for cx, cy, rx, ry in blobs]
@@ -51,6 +57,9 @@ class Scene:
         r = np.random.default_rng(5); n = 260; s.rp = r.uniform(0, 1, (n, 5))
         s.dr = r.uniform(0, 1, (26, 4))
     def view(s, t):
+        if s.mode in ("still", "crawl"): return s.plate
+        if s.mode == "pan":      # t runs 0..1 along s.path: (dx, dy, zoom) of the view
+            dx, dy, z = ease(s.path, t); return cv2.warpAffine(s.plate, np.array([[z, 0, (dx+s.vp[0]/K*(1-z))*K], [0, z, (dy+s.vp[1]/K*(1-z))*K]], F32), (s.W, s.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         out = 0
         for j in (0, 1):
             p = (t*s.speed+j*.5) % 1; w = 1-abs(2*p-1); z = 1+.30*(p-.5); z = z if s.flow > 0 else 1/z
@@ -66,9 +75,12 @@ class Scene:
         L = cv2.GaussianBlur(L, (0, 0), .9)
         out = cv2.resize(cv2.max(L, L2), (s.W, s.H), interpolation=cv2.INTER_LINEAR).astype(F32)
         return out[..., None]*np.array([1., .93, .85], F32)*.75*s.rain
-    def frame(s, t, cam, body=(), blink=(), mouth=1., gain=1., post=None, shake=1.):
+    def frame(s, t, cam, body=(), blink=(), mouth=1., gain=1., post=None, shake=1., tv=None, tr=None, over=0.):
         """cam = (centre x, centre y, width in scene units, tilt in degrees); body = [(dx, dy)] for each weight map."""
-        src = s.view(t)+s.drops+s.rainlayer(t); np.clip(src, 0, 255, src); src = s.im*(1-s.glass)+src*s.glass
+        tr = t if tr is None else tr; dr = s.drops
+        if s.mode == "crawl": o = int(tr*60*K) % s.H; dr = np.roll(dr, o, 0)
+        ra = s.rainlayer(tr) if s.rain else 0.
+        src = s.view(t if tv is None else tv)+dr+ra; np.clip(src, 0, 255, src); src = s.im*(1-s.glass)+src*s.glass+(ra*F32(over) if over else 0)
         if post: src = post(src, t)
         cx, cy, w, rot = cam; cx += shake*.9*wob(t, 1, 1.1); cy += shake*(1.3*wob(t, 2, 1.3)+.35*np.sin(t*47)*max(0, wob(t, 3, .8))); rot += .16*shake*wob(t, 4, .8)
         z = w*K/OW; c, q = np.cos(np.radians(rot))*z, np.sin(np.radians(rot))*z

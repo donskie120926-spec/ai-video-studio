@@ -46,10 +46,15 @@ def one_pane(im):       # exterior jeep: no post in the small front windshield
     cv2.fillPoly(m, [np.array([(x*K, y*K) for x, y in [(271.6, 644.8), (277.4, 643.6), (269.2, 681.2), (263.2, 682)]], np.int32)], 255)
     return Image.fromarray(cv2.inpaint(a, m, 5, cv2.INPAINT_TELEA))
 
+def red_bench(im):      # the green seat back takes the dark red of the other scenes
+    a = arr(im); lum = (a@np.array([.3, .59, .11]))[..., None]/255
+    w = mask(im.size, [(398, 850), (408, 824), (430, 811), (470, 806), (640, 814), (690, 830), (693, 862), (650, 1040), (636, 1068), (610, 1074), (392, 1060)], 2)
+    return img(a*(1-w)+np.clip(lum*1.15, 0, 1)*np.array([214, 78, 68])*w)
+
 S = {  # source, fix, sign quad, mode, options
  "c1a": ("c1a_v2", hand_tone, [(105, 189), (420, 173), (420, 229), (105, 240)], "board", dict(light=.78)),
  "c1b": ("c1b_v4", None, [(150, 16), (510, 10), (510, 56), (150, 62)], "ink", dict(ink=GOLD)),
- "c2a": ("c2a_v3", None, [(134, 160), (344, 152), (344, 190), (134, 200)], "board", dict(light=.8)),
+ "c2a": ("c2a_v4", red_bench, [(388, 151), (556, 158), (556, 188), (388, 183)], "board", dict(light=.8)),
  "c2b": ("c2b_v1", one_bag, [(170, 990), (550, 990), (550, 1046), (170, 1046)], "ink", dict(ink=GOLD)),
  "c3a": ("c3a_v1", None, [(424, 479), (576, 465), (576, 493), (424, 505)], "board", dict(light=.75)),
  "c3b": ("c3b_v3", None, [(150, 1060), (570, 1060), (570, 1122), (150, 1122)], "ink", dict(ink=GOLD)),
