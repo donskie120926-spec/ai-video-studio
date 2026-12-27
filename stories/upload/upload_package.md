@@ -44,8 +44,29 @@ Ginawa sa tulong ng AI. Kathang-isip lamang.
 Kung ikaw si Mia, uupo ka ba sa puwesto ng drayber? 🚌 Sagot sa Episode 3.
 ```
 
+## EPISODE 3
+**Video:** `03-sino-ang-magmamaneho/out/episode3_v1.mp4` · **Cover:** `upload/ep3_thumbnail.jpg`
+
+**Title (YouTube Shorts)**
+```
+Si Nanay ang Susunod na Drayber | Hindi Ka Pa Rito Bababa Ep. 3
+```
+**Caption (TikTok, Reels, Facebook)**
+```
+Umaandar ang jeep, pero walang nagmamaneho. At si Nanay ang tinatawag nito. 🚌🌧️
+
+Hindi Ka Pa Rito Bababa · Episode 3: Sino ang Magmamaneho?
+Ginawa sa tulong ng AI. Kathang-isip lamang.
+
+#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #ParaKayNanay
+```
+**Pinned comment**
+```
+Sino ang binatang may helmet? 👀 Balikan ang Episode 1, may bakas siya roon.
+```
+
 ## Bago pindutin ang Post
 1. Piliin ang cover na nasa itaas.
 2. **TikTok:** buksan ang AI-generated content label. **YouTube:** may tanong tungkol sa altered content; hindi kasama sa kailangang i-disclose ang halatang animation. **Facebook at Instagram:** gamitin ang AI label kung lumabas ang opsyon.
-3. Ilagay ang dalawa sa iisang playlist: "Hindi Ka Pa Rito Bababa".
-4. I-post ang Episode 1, tapos ang Episode 2 kinabukasan. Ilagay sa comment ng Episode 1 na lumabas na ang Episode 2.
+3. Ilagay ang lahat ng episode sa iisang playlist: "Hindi Ka Pa Rito Bababa".
+4. Isang episode bawat araw, sunod-sunod. Ilagay sa comment ng nauna na lumabas na ang kasunod.

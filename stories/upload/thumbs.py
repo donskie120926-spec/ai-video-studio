@@ -16,3 +16,4 @@ def make(src, out, ep, lines, crop, top=1200, wide=900):
 Y, WH = (255, 205, 60), (255, 255, 255)
 make("01-hindi-ka-pa-rito-bababa/frames/final/c1b.png", "ep1_thumbnail.jpg", 1, [("10 TAON NANG", WH), ("PATAY", Y), ("ANG DRAYBER", WH)], (0, 0, 716))
 make("02-sino-ang-nagbayad/frames/final/d1.png", "ep2_thumbnail.jpg", 2, [("SINO ANG", WH), ("NAGBAYAD?", Y)], (8, 88, 666), 1416, 800)
+make("03-sino-ang-magmamaneho/frames/final/e1.png", "ep3_thumbnail.jpg", 3, [("SINO ANG", WH), ("MAGMAMANEHO?", Y)], (30, 137, 640), 1370, 940)
