@@ -86,6 +86,27 @@ Ginawa sa tulong ng AI. Kathang-isip lamang.
 Pasasakayin mo ba ang bata, o ililigtas mo si Elias? 💔 Sagot sa Episode 5.
 ```
 
+## EPISODE 5 (wakas ng Season 1)
+**Video:** `05-ang-unang-pasahero/out/episode5_v1.mp4` · **Cover:** `upload/ep5_thumbnail.jpg`
+
+**Title (YouTube Shorts)**
+```
+Sino ang Batang Sumakay sa Jeep? | Hindi Ka Pa Rito Bababa Ep. 5 (Wakas)
+```
+**Caption (TikTok, Reels, Facebook)**
+```
+Sampung taon itinago ni Tatay ang baryang ito. Ngayon alam na ni Mia kung para kanino. 🪙🌅
+
+Hindi Ka Pa Rito Bababa · Episode 5: Ang Unang Pasahero (Wakas ng Season 1)
+Ginawa sa tulong ng AI. Kathang-isip lamang.
+
+#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #ParaKayTatay
+```
+**Pinned comment**
+```
+May naiwang barya sa waiting shed. Kanino kaya 'yon? 👀 I-comment ang hula mo para sa Season 2.
+```
+
 ## Bago pindutin ang Post
 1. Piliin ang cover na nasa itaas.
 2. **TikTok:** buksan ang AI-generated content label. **YouTube:** may tanong tungkol sa altered content; hindi kasama sa kailangang i-disclose ang halatang animation. **Facebook at Instagram:** gamitin ang AI label kung lumabas ang opsyon.
