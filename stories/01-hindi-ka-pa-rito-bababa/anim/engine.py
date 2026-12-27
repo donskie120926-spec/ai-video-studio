@@ -1,0 +1,117 @@
+"""Animates painted stills: moving view behind glass, rain, blinks, lip-sync, breathing, hair, handheld camera.
+Scene coordinates are on a 720 px wide preview of the still. Every frame depends only on its time t (seeded rng)."""
+import cv2, numpy as np, os, sys
+from PIL import Image
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+from karatula import paint
+cv2.setNumThreads(1)
+OW, OH, FPS = 1080, 1920, 30
+HERE = os.path.dirname(os.path.abspath(__file__)); K = 1536/720
+F32 = np.float32
+sm = lambda a, b, x: (lambda q: q*q*(3-2*q))(np.clip((x-a)/(b-a), 0, 1))
+def ease(keys, t):      # [(time, value or tuple), ...] with smooth steps
+    if t <= keys[0][0]: return np.array(keys[0][1], float)
+    for (a, x), (b, y) in zip(keys, keys[1:]):
+        if t <= b: return np.array(x, float)+(np.array(y, float)-np.array(x, float))*sm(a, b, t)
+    return np.array(keys[-1][1], float)
+def wob(t, seed, f=1.):  # smooth noise about -1..1
+    r = np.random.default_rng(seed); p = r.uniform(0, 6.28, 4); return float(sum(np.sin(6.283*f*m*t+q)*w for m, q, w in zip((.31, .73, 1.37, 2.9), p, (.45, .3, .17, .08))))
+def poly(shape, pts, blur=0):
+    m = np.zeros(shape, np.uint8); cv2.fillPoly(m, [np.round(np.array(pts)*K).astype(np.int32)], 255, cv2.LINE_AA)
+    return (cv2.GaussianBlur(m, (0, 0), blur) if blur else m).astype(F32)/255
+
+class Scene:
+    def __init__(s, name, windows=(), solid=(), occ=(), vp=(360, 400), flow=1, speed=.8, blue=14, blobs=(), hand=None, hide=(), eyes=(), mouth=None, lamp=None, rain=1., signs=()):
+        im = cv2.imread(f"{HERE}/../frames/final/{name}.png")
+        for q, o in signs: im = np.asarray(paint(Image.fromarray(im[..., ::-1]), [(x*K, y*K) for x, y in q], "ink", **o))[..., ::-1].copy()
+        s.im = im.astype(F32); s.H, s.W = im.shape[:2]; sh = (s.H, s.W)
+        s.vp = np.array(vp)*K; s.flow = flow; s.speed = speed; s.eyes = eyes; s.mouth = mouth; s.lamp = lamp; s.rain = rain
+        g = np.zeros(sh, F32)
+        for w in windows: g = np.maximum(g, poly(sh, w))
+        for w in solid: g *= 1-poly(sh, w)
+        d = im[..., 0].astype(int)-im[..., 2]; non = (d < blue).astype(np.uint8); non = cv2.morphologyEx(non, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+        o = np.zeros(sh, np.uint8)
+        for w in occ: o |= (poly(sh, w) > .5).astype(np.uint8)
+        g *= 1-cv2.GaussianBlur((non & o).astype(F32), (0, 0), 1.)
+        s.glass = cv2.GaussianBlur(g, (0, 0), .8)[..., None]
+        # the view alone: occluders filled from the glass, streaks and drops taken off
+        k = 4; h, w = s.H//k, s.W//k; f = cv2.resize(cv2.medianBlur(im, 15), (w, h), interpolation=cv2.INTER_AREA).astype(F32)
+        m = (cv2.erode(cv2.resize(g, (w, h), interpolation=cv2.INTER_AREA), np.ones((5, 5))) > .97).astype(F32)
+        for q in hide: m *= 1-cv2.resize(poly(sh, q), (w, h), interpolation=cv2.INTER_AREA)
+        num, den = f*m[..., None], m.copy(); acc = num.copy(); aw = den.copy()
+        for r in (3, 8, 20, 50, 120):
+            q = 10.**-(3*np.log2(r)); acc += cv2.GaussianBlur(num, (0, 0), r)*q; aw += cv2.GaussianBlur(den, (0, 0), r)*q
+        s.plate = cv2.resize(acc/np.maximum(aw, 1e-20)[..., None], (s.W, s.H), interpolation=cv2.INTER_CUBIC)
+        s.drops = np.clip(s.im-cv2.medianBlur(im, 15).astype(F32)-6, 0, 90)*.55
+        # smooth body weights: (centre x, y, radius x, y)
+        y, x = np.mgrid[0:s.H:4, 0:s.W:4].astype(F32)/K
+        s.wts = [np.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2)**1.5) for cx, cy, rx, ry in blobs]
+        if hand is not None:
+            hm = cv2.resize(poly(sh, hand), (s.W//4, s.H//4), interpolation=cv2.INTER_AREA); s.wts.append(np.clip(cv2.GaussianBlur(cv2.dilate(hm, np.ones((15, 15))), (0, 0), 22)*1.25, 0, 1))
+        r = np.random.default_rng(5); n = 260; s.rp = r.uniform(0, 1, (n, 5))
+        s.dr = r.uniform(0, 1, (26, 4))
+    def view(s, t):
+        out = 0
+        for j in (0, 1):
+            p = (t*s.speed+j*.5) % 1; w = 1-abs(2*p-1); z = 1+.30*(p-.5); z = z if s.flow > 0 else 1/z
+            M = np.array([[z, 0, s.vp[0]*(1-z)], [0, z, s.vp[1]*(1-z)+3*wob(t, 9, 2)]], F32)
+            out = out+cv2.warpAffine(s.plate, M, (s.W, s.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)*F32(w)
+        return out
+    def rainlayer(s, t, bias=0.):
+        L = np.zeros((s.H//2, s.W//2), np.uint8); L2 = L.copy()
+        for a, b, c, d, e in s.rp:
+            near = c > .72; sp = (1.5 if near else 1.05)*(.85+.3*d); ln = (70 if near else 34)*(.7+.6*e)
+            y = ((b+sp*t*1.35) % 1.15-.08)*s.H/2; x = ((a+.08*sp*t*-1) % 1)*s.W/2
+            cv2.line(L if near else L2, (int(x*8), int(y*8)), (int((x-ln*.13)*8), int((y+ln)*8)), int((150 if near else 95)*(.6+.4*e)), 1, cv2.LINE_AA, 3)
+        L = cv2.GaussianBlur(L, (0, 0), .9)
+        out = cv2.resize(cv2.max(L, L2), (s.W, s.H), interpolation=cv2.INTER_LINEAR).astype(F32)
+        return out[..., None]*np.array([1., .93, .85], F32)*.75*s.rain
+    def frame(s, t, cam, body=(), blink=(), mouth=1., gain=1., post=None, shake=1.):
+        """cam = (centre x, centre y, width in scene units, tilt in degrees); body = [(dx, dy)] for each weight map."""
+        src = s.view(t)+s.drops+s.rainlayer(t); np.clip(src, 0, 255, src); src = s.im*(1-s.glass)+src*s.glass
+        if post: src = post(src, t)
+        cx, cy, w, rot = cam; cx += shake*.9*wob(t, 1, 1.1); cy += shake*(1.3*wob(t, 2, 1.3)+.35*np.sin(t*47)*max(0, wob(t, 3, .8))); rot += .16*shake*wob(t, 4, .8)
+        z = w*K/OW; c, q = np.cos(np.radians(rot))*z, np.sin(np.radians(rot))*z
+        X, Y = np.meshgrid(np.arange(0, OW+4, 4, dtype=F32), np.arange(0, OH+4, 4, dtype=F32))
+        mx = cx*K+(X-OW/2)*c-(Y-OH/2)*q; my = cy*K+(X-OW/2)*q+(Y-OH/2)*c
+        dx, dy = 0, 0
+        for wt, (a, b) in zip(s.wts, body):
+            v = cv2.remap(wt, (mx/4).astype(F32), (my/4).astype(F32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); dx, dy = dx+a*K*v, dy+b*K*v
+        up = lambda a: cv2.warpAffine(np.asarray(a, F32), np.array([[4, 0, 0], [0, 4, 0]], F32), (OW, OH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        mx, my = up(mx-dx), up(my-dy)
+        for e, b in zip(s.eyes, blink):
+            if b > .01: s.lid(mx, my, e, b)
+        if s.mouth and abs(mouth-1) > .01: s.lips(mx, my, s.mouth, mouth)
+        o = cv2.remap(src, mx, my, cv2.INTER_CUBIC if z < 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        return np.clip(o, 0, 255)*gain
+    def local(s, mx, my, x, y, hw, deg, ext):
+        r = (hw*1.5+ext)*K; m = (abs(mx-x*K) < r) & (abs(my-y*K) < r)
+        ys, xs = np.where(m.any(1))[0], np.where(m.any(0))[0]
+        if not len(ys) or not len(xs): return None
+        sl = np.s_[ys[0]:ys[-1]+1, xs[0]:xs[-1]+1]; c, q = np.cos(np.radians(deg)), np.sin(np.radians(deg)); X, Y = mx[sl]/K-x, my[sl]/K-y
+        return sl, X*c+Y*q, -X*q+Y*c, c, q
+    def back(s, mx, my, x, y, sl, u, v, c, q): mx[sl] = (u*c-v*q+x)*K; my[sl] = (u*q+v*c+y)*K
+    def lid(s, mx, my, e, b):     # e = (x, y, half width, tilt, lid height above centre, lower lid below, skin above, lash)
+        x, y, hw, deg, ht, hb, skin, lash = e; L = s.local(mx, my, x, y, hw, deg, skin+ht)
+        if L is None: return
+        sl, u, v, c, q = L; k = np.clip(1-(u/hw)**2, 0, 1); k2 = np.clip(1.25-abs(u/hw), 0, .25)*4; k2 = k2*k2*(3-2*k2)
+        vt = -ht*k+lash; vb = hb*k+lash*.4; vl = vt+b*np.maximum(vb-vt, 0)*k2; v0 = -ht*k-skin
+        v = np.where((v > v0) & (v < vl), v0+(v-v0)*(vt-v0)/np.maximum(vl-v0, 1e-3), v); s.back(mx, my, x, y, sl, u, v, c, q)
+    def lips(s, mx, my, e, o):    # e = (x, y, half width, tilt, upper lip above centre, lower lip below, chin distance)
+        x, y, hw, deg, a, b, D = e; L = s.local(mx, my, x, y, hw, deg, D)
+        if L is None: return
+        sl, u, v, c, q = L; k = np.clip(1-(u/hw)**2, 0, 1); f = np.exp(-np.maximum(abs(u/hw)-.55, 0)**2*3)
+        vu = -a*k; vl = b*k; vn = vu+o*(vl-vu); sh = (vl-vn); s2 = np.where(v > vn, v+sh*np.clip((D-v)/np.maximum(D-vn, 1e-3), 0, 1), v)
+        s2 = np.where((v > vu) & (v <= vn), vu+(v-vu)/max(o, .02), s2); s.back(mx, my, x, y, sl, u, s2, c, q)
+
+Y0, X0 = np.mgrid[0:OH, 0:OW].astype(F32); VIG = (1-.34*np.clip(np.hypot((X0-OW/2)/(OW*.78), (Y0-OH/2)/(OH*.66)), 0, 1.3)**2.6)[..., None]
+GR = np.random.default_rng(3).normal(0, 1, (OH//2+64, OW//2+64)).astype(F32)
+def grade(f, i, warm=0.):
+    r = np.random.default_rng(1000+i); a, b = r.integers(0, 64, 2); g = cv2.resize(GR[a:a+OH//2, b:b+OW//2], (OW, OH), interpolation=cv2.INTER_LINEAR)[..., None]
+    b_ = cv2.resize(np.clip(f-165, 0, 90), (OW//8, OH//8), interpolation=cv2.INTER_AREA); b_ = cv2.resize(cv2.GaussianBlur(b_, (0, 0), 5), (OW, OH))
+    f = f+b_*.45; f = f*VIG*(1+warm*np.array([-.03, .012, .05], F32))+g*2.4
+    return np.clip(f, 0, 255).astype(np.uint8)
+def blinks(t, at, d=.24):          # quick close, slower open
+    v = 0
+    for a in at: v = max(v, min(sm(a, a+d*.32, t), 1-sm(a+d*.5, a+d*1.15, t)))
+    return v
