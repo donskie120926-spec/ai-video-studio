@@ -2,6 +2,27 @@
 
 Kopyahin lang ang nasa loob ng bawat kahon.
 
+## TRAILER (i-post bago ang Episode 1)
+**Video:** `trailer/out/trailer_season1_v1.mp4`
+
+**Title (YouTube Shorts)**
+```
+May Bayad ang Bawat Pag-uwi | Hindi Ka Pa Rito Bababa (Trailer)
+```
+**Caption (TikTok, Reels, Facebook)**
+```
+Isang jeep. Isang lumang barya. At isang drayber na sampung taon nang patay. 🚌🌧️
+
+Hindi Ka Pa Rito Bababa · Season 1 · 5 episodes
+Ginawa sa tulong ng AI. Kathang-isip lamang.
+
+#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #Trailer
+```
+**Pinned comment**
+```
+Kung sumakay ka ng jeep at ang tatay mo ang drayber, bababa ka pa ba? 💔 Episode 1 na ang kasunod.
+```
+
 ## EPISODE 1
 **Video:** `01-hindi-ka-pa-rito-bababa/out/episode1_v2.mp4` · **Cover:** `upload/ep1_thumbnail.jpg`
 
