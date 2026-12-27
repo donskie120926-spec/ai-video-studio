@@ -73,7 +73,7 @@ def shot(t, i):
     mia, tat, nay, bin_ = (op(x, i) for x in ("mia", "tatay", "nanay", "binata")); lamp = 1+.018*w(21, 2.2)-.05*max(0, w(22, 3)-.75); warm = .45+.4*w(23, .4)
     if n == "hook":                    # nobody drives, and it is getting faster
         s = scene("d5"); a = 16*np.sin(t*2.6+.4)+2*w(71, 1.5); warm = -.05
-        f = s.frame(t, ease([(0, (262, 720, 400, -1.5)), (1.1, (300, 690, 520, .8)), (3.2, (352, 632, 676, -.8))], t), [(9*np.sin(t*3)+2*w(34), 0), (4*np.sin(t*2.9), 1.*w(72, 2)), (4.4*np.sin(t*2.9+.5), 1.*w(73, 2))], gain=lamp*(1+.3*np.exp(-t*6)), shake=2.2, tv=t*1.2+t*t*.22, tr=t*1.2, post=lambda im, t: steer(im, a)); f = sweep(f, t, .1, .9, a=.7); f = sweep(f, t, 2., .7, a=.8)
+        f = s.frame(t, ease([(0, (262, 720, 400, -1.5)), (.9, (372, 700, 640, .6)), (3.2, (366, 634, 686, -.6))], t), [(9*np.sin(t*3)+2*w(34), 0), (4*np.sin(t*2.9), 1.*w(72, 2)), (4.4*np.sin(t*2.9+.5), 1.*w(73, 2))], gain=lamp*(1+.3*np.exp(-t*6)), shake=2.2, tv=t*1.2+t*t*.22, tr=t*1.2, post=lambda im, t: steer(im, a)); f = sweep(f, t, .1, .9, a=.7); f = sweep(f, t, 2., .7, a=.8)
     if n == "jolt":
         s = scene("d3"); j = np.exp(-u*4)+.7*np.exp(-abs(t-4.6)*7); nb = blinks(t, (3.35, 5.1), .3); mb = blinks(t, (4.62,), .24); s.mouth = (409, 526, 13, 4, 6, 6, 30)
         f = s.frame(t, C((364, 600, 660, 1.6), (372, 590, 590, -1.)), [(9*np.sin(t*7)*j+1.5*w(41), 6*j+1.6*br(3)), (11*np.sin(t*7+.6)*j+1.5*w(42), 7*j+1.8*br(1.9)), (2*w(43, 1.), 2*w(44, 1.)), (5*np.sin(t*2.4)*j, 0)], [nb, mb], mouth=.5, gain=lamp*(1-.25*j), shake=2.+2.5*j, tv=t*1.5, post=lambda im, t: tear(im, [(440, 480), (441, 505), (446, 530)], (t-3.7)/1.6, 2.3)); f = sweep(f, t, 3.5, .7, a=.9); f = sweep(f, t, 4.6, .7, a=.8)
@@ -81,7 +81,7 @@ def shot(t, i):
         s = scene("d5"); c = 1-sm(5.8, 7.2, t); a = 14*np.sin(t*2.6+.4)*c; g = sm(6.1, 8.6, t); warm = .1+.4*g
         def post(im, t):
             im = steer(im, a); im = glow(glow(im, 188, 690, 95, (255, 240, 205), .55*g), 338, 730, 70, (255, 240, 205), .45*g); return glow(im, 240, 700, 260, (255, 214, 150), .20*g+.05*g*np.sin(t*3))
-        f = s.frame(t, C((330, 640, 620, 0), (258, 700, 400, .4)), [(5*np.sin(t*2.6)*(.3+.7*c), 0), (3*np.sin(t*1.9), -3*g+1.*w(72, 1)), (3.4*np.sin(t*1.9+.5), -3*g+1.*w(73, 1))], gain=lamp, shake=1.4*c+.4, tv=t*1.2-.3*g*u, post=post); f = motes(f, t, 30, (255, 236, 190), .7*float(g), 110); f = white(f, .97*sm(8.35, 8.9, t)**1.5, (214, 238, 255))
+        f = s.frame(t, ease([(5.6, (366, 636, 686, 0)), (7., (366, 650, 670, 0)), (8.9, (262, 700, 410, .4))], t), [(5*np.sin(t*2.6)*(.3+.7*c), 0), (3*np.sin(t*1.9), -3*g+1.*w(72, 1)), (3.4*np.sin(t*1.9+.5), -3*g+1.*w(73, 1))], gain=lamp, shake=1.4*c+.4, tv=t*1.2-.3*g*u, post=post); f = motes(f, t, 30, (255, 236, 190), .7*float(g), 110); f = white(f, .97*sm(8.35, 8.9, t)**1.5, (214, 238, 255))
     if n in ("drive", "fade", "letgo"):
         s = scene("e1"); a, b, c = n == "drive", n == "fade", n == "letgo"; fl = 0 if a else sm(16.4, 19.6, t)*.72 if b else .72*(1-sm(42., 43.2, t)); sob = .8*np.sin(t*15)*max(0, .2+w(102, 1.1))
         nb = max(blinks(t, (10.95, 13.3, 17.05, 20.1), .36), sm(42.6, 43.2, t) if c else 0); mb = blinks(t, (9.8, 12.75, 18.2, 42.4), .26); g = 1.+7.4*nay if nay > .05 else 0; mo = min(1.05, .42+.75*mia)
@@ -122,7 +122,7 @@ def shot(t, i):
     if n == "moto":
         s = scene("c5a"); warm = -.4; fl = .75+.25*np.sin(t*9)
         def post(im, t): im = glow(im, 254, 681, 16, (225, 235, 255), .7*fl); return glow(im, 350, 730, 110, (190, 205, 235), .12*fl)
-        f = s.frame(t, C((300, 700, 520, 1.5), (250, 700, 360, -1.5)), [(1.5*np.sin(t*2.2), 1.0*w(96))], shake=1.6, tr=t, post=post, gain=1.1); f = white(f, max(1-sm(52.3, 52.6, t), .8*np.exp(-((t-53.05)/.05)**2)), (240, 232, 214)); f = f*F32(1-sm(53.5, 53.7, t))
+        f = s.frame(t, C((390, 640, 640, 1.2), (392, 640, 520, -1.)), [(1.5*np.sin(t*2.2), 1.0*w(96))], shake=1.6, tr=t, post=post, gain=1.1); f = white(f, max(1-sm(52.3, 52.6, t), .8*np.exp(-((t-53.05)/.05)**2)), (240, 232, 214)); f = f*F32(1-sm(53.5, 53.7, t))
     if n == "fog":
         f = fogjeep(scene("c6x"), t, C((330, 700, 620, 0), (290, 715, 430, .3)), 53.9, 1.); warm = -.1; f = f*F32(sm(53.7, 53.85, t))
     if n == "binata":
