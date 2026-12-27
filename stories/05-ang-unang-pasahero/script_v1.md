@@ -1,6 +1,6 @@
 # Episode 5: Ang Unang Pasahero · script v1 (wakas ng Season 1)
 
-60 s · 9:16 · Tagalog. Status: DRAFT, hihintayin ang OK. Tantiya pa lang ang oras ng mga linya.
+60 s · 9:16 · Tagalog. Status: APRUBADO ang kuwento. Tapos na ang mga larawan at boses.
 
 **Isang pangungusap:** Kapag sumakay ang bata, hindi na magigising si Elias, kaya kailangang malaman ni Mia kung sino ang bata at gamitin ang huling baryang iniwan ni Tatay.
 
