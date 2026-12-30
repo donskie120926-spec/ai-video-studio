@@ -22,7 +22,7 @@ def fr5(s, t, cam, body=(), *a, **k):
     n = getattr(s, "name", 0)
     if a: k["blink"], a = a[0], a[1:]
     if n == "c4a": k["blink"] = [min(float(b), .2) if 24.98 < t < 26.6 else b for b in k["blink"]]
-    if n not in perform5.STILL: body = perform.calm(n, t, body)
+    body = perform.calm(n, t, body)
     look, act = perform.act(s, t, CUR[0], LOUD); k["blink"], late = mialids.use(s, k.get("blink", ()), k.get("post")); k["blink"] = perform5.lids(n, t, k["blink"])
     k["post"] = lambda im, t: perform.coin(_gl, act(late(look(im), t) if late else look(im)), t); return _fr(s, t, cam, body, *a, **k)
 Scene.frame = fr5

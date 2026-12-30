@@ -71,11 +71,8 @@ def act(s, t, i, loud):
             if w in d: im = p(im, live(w, t), live(w, t-.12))
         return im
     return look, go
-CALM = {}
-def calm(n, t, body):                                           # the old soft pulls stay only as breathing of chest and cloth
-    f = dict(f0=(0, .6, .6), f1=(0, 0, .5), f2=(0, 0, 1), f3=(0, .8, .8), f4=(0, 0, .8, .8), c4a=(0, 1, .8, 1, 1, 0), **CALM).get(n)
-    if not f: return body
-    m = 3. if n != "c4a" else 4.; return [(float(np.clip(x*q, -m, m)), float(np.clip(y*q, -m, m))) for (x, y), q in zip(body, list(f)+[1]*9)]
+
+def calm(n, t, body): return [(0., 0.)]*len(body)               # no soft pulls at all: they looked like a magnifying glass
 def lids(n, t, k):                                              # the upper lid follows the eye when it looks down
     g = show(n, t).get(WHO.get(n)); v = np.clip(g(t).get("gy", 0)*.13, 0, .3) if g else 0; return [v if j < 2 else 0 for j in range(k)]
 COIN = []

@@ -34,11 +34,18 @@ class Part:
     def __call__(s, im, now, late=None):       # now = dict(rot, x, y, yaw, nod, brow, frown); late = the same a moment ago, for hair and cloth near the joint
         g = lambda d, k: float(d.get(k, 0)); late = late or now
         if max(abs(g(now, k)) for k in ("rot", "x", "y", "yaw", "nod", "brow", "frown")) < .02: return im
+        # turning the features may only slide them a little, or the face looks like it is under a magnifying glass; the rest of the turn moves the whole head
+        def soft(d):
+            d = dict(d)
+            if s.face:
+                for a, b, r in (("yaw", "x", s.face[2]), ("nod", "y", s.face[3]*.7)): v = g(d, a); m = .04*r; u = m*np.tanh(v/m); d[a] = u; d[b] = g(d, b)+.55*(v-u)
+            return d
+        now, late = soft(now), soft(late)
         x0, y0, x1, y1 = s.b; p = im[y0:y1, x0:x1]; W = s.w; q = lambda k: g(now, k)*W+g(late, k)*(1-W); a = np.radians(q("rot")); c, n = np.cos(a), np.sin(a); dx, dy = s.X-s.pv[0]-q("x"), s.Y-s.pv[1]-q("y")
         qx = s.X+W*(dx*c+dy*n+s.pv[0]-s.X); qy = s.Y+W*(-dx*n+dy*c+s.pv[1]-s.Y); ux, uy = qx, qy
-        if s.face: fx, fy, rx, ry = s.face; d = np.clip(1-((qx-fx)/rx)**2-((qy-fy)/ry)**2, 0, 1); d = d*(2-d); ux = ux-g(now, "yaw")*d; uy = uy-g(now, "nod")*d
+        if s.face: fx, fy, rx, ry = s.face; d = np.clip(1-((qx-fx)/rx)**2-((qy-fy)/ry)**2, 0, 1); d = d*d; ux = ux-g(now, "yaw")*d; uy = uy-g(now, "nod")*d
         for j, (bx, by, rx, ry, side) in enumerate(s.br):                     # side: +1 when the inner end is to the right
-            u, v = (qx-bx)/rx, (qy-by)/ry; e = np.exp(-(u*u+v*v)**1.5); uy = uy+e*(g(now, "brow")*(.45+.55*np.clip(u*side*1.6, -1, 1))-g(now, "frown"))
+            u, v = (qx-bx)/rx, (qy-by)/ry; e = np.exp(-(u*u+v*v)**1.5); m = .16*ry; uy = uy+e*m*np.tanh((g(now, "brow")*(.45+.55*np.tanh(u*side*1.6))-g(now, "frown"))/m)
         A = lambda v, o: ((v)*K-o-.0).astype(F32); C = cv2.remap(p, A(ux, x0), A(uy, y0), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); al = cv2.remap(s.a, A(qx, x0), A(qy, y0), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[..., None]
         o = p*(1-s.big)+s.behind(p)*s.big; o = o*(1-al)+C*al; o = p*(1-s.mix)+o*s.mix; im[y0:y1, x0:x1] = o*(1-s.fr)+p*s.fr; return im
 class Gaze:

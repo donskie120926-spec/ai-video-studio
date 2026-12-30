@@ -81,7 +81,7 @@ def shot(t, i):
         if not a: f = white(f, sm(2.8, 3.4, t)**1.4, CW)
     if n == "shout":
         s = scene("f1"); g = 1.2+14.5*eli if eli > .05 else 0; j = np.exp(-u*4); warm = -.1
-        f = s.frame(t, C((480, 570, 480, 1.), (470, 545, 440, -.4)), [(.6*w(41, .5)-3*j, 1.5*br(3.4)-2.2*eli+7*j), (.8*w(42, .7)-4*j, 1.6*br(2.4, 1)+9*j)], [0, 0, 0, 0], mouth=.5, gain=lamp*(1+.2*j), shake=2+3*j, tv=70+.3*(1-np.exp(-u*3)), post=lambda im, t: alarm(talk(im, 519, 528.6, 24, -1, -1., g, 34), sm(.72, .9, t))); f = sweep(f, t, .75, .9, c=(255, 214, 140), a=.8)
+        f = s.frame(t, C((480, 570, 480, 1.), (470, 545, 440, -.4)), [(.6*w(41, .5)-3*j, 1.5*br(3.4)-2.2*eli+7*j), (.8*w(42, .7)-4*j, 1.6*br(2.4, 1)+9*j)], [0, 0, 0, 0], mouth=.5, gain=lamp*(1+.2*j), shake=2+3*j, tv=70+.3*(1-np.exp(-u*3)), post=lambda im, t: alarm(talk(im, 519, 528.6, 24, -1, -1., g, 34), 1.)); f = sweep(f, t, .75, .9, c=(255, 214, 140), a=.8)
     if n in ("board", "ask", "bata", "ghost", "sob", "pair", "plead", "give", "merge"):
         s = scene("g1"); g = 1.+7.6*eli if eli > .05 else 0; pul = .5+.5*np.sin((t-26.6)*2*np.pi/1.3-1.57); gh = dict(board=.12*k, ask=.16, bata=.2, ghost=.25+.5*sm(11.1, 12.6, t), sob=.5, pair=.45+.3*pul, plead=.62, give=.62, merge=.62*(1-sm(39.7, 40.9, t)))[n]
         bg = dict(pair=.10+.28*pul, plead=.1, give=.1+.25*sm(37.5, 38.8, t), merge=.35+.65*sm(38.8, 40.2, t)).get(n, 0)
