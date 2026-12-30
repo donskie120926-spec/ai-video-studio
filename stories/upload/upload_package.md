@@ -66,7 +66,7 @@ Kung ikaw si Mia, uupo ka ba sa puwesto ng drayber? 🚌 Sagot sa Episode 3.
 ```
 
 ## EPISODE 3
-**Video:** `03-sino-ang-magmamaneho/out/episode3_v3.mp4` · **Cover:** `upload/ep3_thumbnail.jpg`
+**Video:** `03-sino-ang-magmamaneho/out/episode3_v4.mp4` · **Cover:** `upload/ep3_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
