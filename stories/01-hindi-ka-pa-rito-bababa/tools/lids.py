@@ -14,6 +14,6 @@ class Lid:
         x0, y0, x1, y1 = s.b; e = s.u+(s.d-s.u)*F32(min(1, b*1.02)); mix = F32(min(1, b*6)); above = np.clip((e-s.Y)*K*1.2+.5, 0, 1); full = F32(np.clip((b-.88)/.1, 0, 1)); a = (s.m*np.maximum(above, full)*mix)[..., None]; near = np.exp(-np.maximum(e-s.Y, 0)/(s.th*2.6))*(.10*b); o = im[y0:y1, x0:x1]; o = o*(1-a)+s.skin*(1-near)[..., None]*a
         t = np.clip(s.t, 0, 1); q = t if s.out > 0 else 1-t; w = s.th*(.34+.66*np.sin(np.pi*np.clip(q*.86+.10, 0, 1))**.7)*(.8+.35*q); body = np.clip((w-abs(s.Y-e))*K*.9+.5, 0, 1)*np.clip((.5-abs(s.t-.5))*(s.x1-s.x0)*K*.7+.6, 0, 1)
         la = np.zeros_like(body)                                     # three small lashes at the outer corner
-        for g, L in ((.99, 3.4), (.90, 3.0), (.80, 2.5)):
+        for g, L in ((.99, 3.4), (.90, 3.0), (.80, 2.5)) if s.out else ():
             gx = s.x0+(s.x1-s.x0)*(g if s.out > 0 else 1-g); j = min(e.shape[1]-1, max(0, int(gx*K)-x0)); gy = float(e[0, j]); dx, dy = s.out*.72, .55*b-.45*(1-b); n = np.hypot(dx, dy); dx, dy = dx/n, dy/n; u = (s.X-gx)*dx+(s.Y-gy)*dy; v = (s.X-gx)*dy-(s.Y-gy)*dx-.06*u*u*s.out*0; L = L*s.th*.9; la = np.maximum(la, np.clip((s.th*.46*np.clip(1-u/L, 0, 1)-abs(v))*K*.9+.5, 0, 1)*(u > -.5)*(u < L))
         k = (np.maximum(body, la)*mix*.96)[..., None]; im[y0:y1, x0:x1] = o*(1-k)+s.ink*k; return im
