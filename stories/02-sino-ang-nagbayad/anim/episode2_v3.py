@@ -1,8 +1,9 @@
 """Episode 2, version 5: version 2 with real mouth shapes, solid wheel and natural blinks (see talk.py for the commands)."""
 import episode2 as e, story as st
 from talk import *
+from sideface import NANAY_D3, MIA_D3
 RIGS = dict(d1=[M("mia", 447.5, 444.3, 7.5, 20, 12, [(440.3, 440.4), (445, 439.6), (452, 439.8), (460, 442.6), (469, 446.6), (468, 452), (464, 457), (456, 458.5), (449.5, 456), (446, 450), (443.5, 445.5)], (463, 468, 25), 3, dict(DARK, up=(116, 66, 58), low=(142, 84, 74), shade=(122, 80, 66), teeth=(196, 186, 178)), .31, .9, .9, .22, .95, .9, 1)],
-    d3=[P("nanay", (295, 521, 16, -4, 2, 2.2, 34), .15, 5.0), P("mia", (409, 526, 13, 4, 6, 6, 30), .12, 2.2)])
+    d3=[lambda s: s.rig.extend([(NANAY_D3(), "nanay"), (MIA_D3(), "mia")])])
 import runlayers
 def solid(s):                          # outside the jeep Mia is a cut-out that moves as one body: nothing is stretched like a lens any more
     s.run = runlayers.Run(s.im); s.mouth = None; s.wts = [a*q for a, q in zip(s.wts, (0, 0, .5, 0))]
