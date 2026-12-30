@@ -45,7 +45,7 @@ Kaninong kamay ang nag-abot ng barya? 👀 Hulaan mo bago lumabas ang Episode 2.
 ```
 
 ## EPISODE 2
-**Video:** `02-sino-ang-nagbayad/out/episode2_v2.mp4` · **Cover:** `upload/ep2_thumbnail.jpg`
+**Video:** `02-sino-ang-nagbayad/out/episode2_v3.mp4` · **Cover:** `upload/ep2_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
