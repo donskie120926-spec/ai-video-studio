@@ -3,10 +3,11 @@ the background behind it stays still. Irises look around inside the painted eye.
 import cv2, numpy as np
 F32 = np.float32; K = 1536/720; sm = lambda a, b, q: (lambda r: r*r*(3-2*r))(np.clip((q-a)/(b-a), 0, 1))
 class Part:
-    def __init__(s, im, area, sure, pivot, ramps, face=None, brows=(), front=(), hold=(), stray=()):
+    def __init__(s, im, area, sure, pivot, ramps, face=None, brows=(), front=(), hold=(), stray=(), flat=1., skip=()):
         """area = polygon around everything that moves; sure = polygons certainly part of it; pivot = joint; ramps = [((x, y), (x, y))]: moves fully at the first point, not at all at the second;
-        face = (x, y, rx, ry) for turning the features; brows = [(x, y, rx, ry)]; front = polygons that stay in front; hold = polygons certainly not part of it; stray = polygons where loose hairs outside the cut-out are taken off"""
-        H, W = im.shape[:2]; lo, hi = np.min(area, 0)-34, np.max(area, 0)+34; s.b = x0, y0, x1, y1 = [int(v) for v in (max(0, lo[0]*K), max(0, lo[1]*K), min(W, hi[0]*K), min(H, hi[1]*K))]
+        face = (x, y, rx, ry) for turning the features; brows = [(x, y, rx, ry)]; front = polygons that stay in front; hold = polygons certainly not part of it; stray = polygons where loose hairs outside the cut-out are taken off;
+        flat < 1 = what is behind runs sideways (a rail, a bench); skip = polygons whose colours must not be used behind it"""
+        H, W = im.shape[:2]; lo, hi = np.min(area, 0)-34, np.max(area, 0)+34; s.fl = flat; s.b = x0, y0, x1, y1 = [int(v) for v in (max(0, lo[0]*K), max(0, lo[1]*K), min(W, hi[0]*K), min(H, hi[1]*K))]
         p = np.clip(im[y0:y1, x0:x1], 0, 255).astype(np.uint8); h, w = p.shape[:2]; hs = cv2.resize(p, (w//2, h//2), interpolation=cv2.INTER_AREA); fill = lambda m, q, v: cv2.fillPoly(m, [np.round((np.array(q)*K-[x0, y0])/2).astype(np.int32)], v)
         g = np.full(hs.shape[:2], cv2.GC_BGD, np.uint8); fill(g, area, cv2.GC_PR_FGD)
         for q in sure: fill(g, q, cv2.GC_FGD)
@@ -25,9 +26,10 @@ class Part:
         Y, X = np.mgrid[y0:y1, x0:x1].astype(F32)/K; s.X, s.Y = X, Y; s.pv = pivot; wt = np.ones_like(X)
         for (ax, ay), (bx, by) in ramps: d = np.array([bx-ax, by-ay], float); L = (d**2).sum(); wt = wt*(1-sm(0, 1, ((X-ax)*d[0]+(Y-ay)*d[1])/L))
         s.w = wt.astype(F32); s.mix = np.clip(s.w/.06, 0, 1)[..., None]; s.face, s.br = face, brows; s.k = 4; s.know = cv2.resize((cv2.dilate(np.maximum(m, st), np.ones((5, 5))) == 0).astype(F32), (w//4, h//4), interpolation=cv2.INTER_AREA); s.know[s.know < .98] = 0
+        for q in skip: cv2.fillPoly(s.know, [np.round((np.array(q)*K-[x0, y0])/4).astype(np.int32)], 0)
     def behind(s, p):                          # what is behind the edge of the cut-out, from this very frame
         h, w = p.shape[:2]; f = cv2.resize(p, (w//4, h//4), interpolation=cv2.INTER_AREA); num, den = 0, 0
-        for r in (2, 5, 12, 40): q = 10.**-(3*np.log2(r)); num = num+cv2.GaussianBlur(f*s.know[..., None], (0, 0), r)*q; den = den+cv2.GaussianBlur(s.know, (0, 0), r)*q
+        for r in (2, 5, 12, 40): q = 10.**-(3*np.log2(r)); num = num+cv2.GaussianBlur(f*s.know[..., None], (0, 0), r, sigmaY=r*s.fl)*q; den = den+cv2.GaussianBlur(s.know, (0, 0), r, sigmaY=r*s.fl)*q
         return cv2.resize((num/np.maximum(den, 1e-20)[..., None]).astype(F32), (w, h), interpolation=cv2.INTER_CUBIC)
     def __call__(s, im, now, late=None):       # now = dict(rot, x, y, yaw, nod, brow, frown); late = the same a moment ago, for hair and cloth near the joint
         g = lambda d, k: float(d.get(k, 0)); late = late or now

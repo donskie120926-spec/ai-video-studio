@@ -9,7 +9,7 @@ L2V = dict(a="A", e="E", i="I", o="O", u="U", m="M", b="M", p="M", w="U", y="I",
 def track(words, loud, n, fps=30, lead=.035):   # words = [(text, start, end)] in film time -> n x 5 smooth values
     f = 4; T = np.arange(n*f)/(fps*f); P = np.zeros((n*f, 5)); P[:] = V["rest"]; shut = np.zeros(n*f)
     for w, a, b in words:
-        q = [c for c in w.lower().replace("mga", "manga").replace("ng", "G") if c in L2V or c == "G"]; b = max(b, a+.075*sum(c in "aeiou" for c in q)); wt = np.array([1. if c in "aeiou" else .42 for c in q]); last = max(i for i, c in enumerate(q) if c in "aeiou"); wt[last] *= 1.5; e = a+(b-a)*np.concatenate([[0], np.cumsum(wt)/wt.sum()])
+        q = [c for c in ("nang" if w.lower().strip(".,?!") == "ng" else w.lower()).replace("mga", "manga").replace("ng", "G") if c in L2V or c == "G"]; b = max(b, a+.075*sum(c in "aeiou" for c in q)); wt = np.array([1. if c in "aeiou" else .42 for c in q]); last = max(i for i, c in enumerate(q) if c in "aeiou"); wt[last] *= 1.5; e = a+(b-a)*np.concatenate([[0], np.cumsum(wt)/wt.sum()])
         for c, x, y in zip(q, e, e[1:]):
             P[(T >= x-lead) & (T < y-lead)] = V[L2V[c]]
             if c in "mbp": shut = np.maximum(shut, np.exp(-(np.maximum(abs(T-(x+y)/2+lead)-.018, 0)/.024)**2))

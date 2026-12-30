@@ -39,7 +39,7 @@ SHOW = [
  ("f1", 56., 57.2, D(elias=[(56., D(gy=1)), (56.13, D(y=9, nod=3.4, gy=-.4, frown=1.6, v=2.4)), (56.36, D(y=-2.5, nod=-1.6, v=1.3)), (56.7, D(y=0, nod=0, brow=1.6, frown=0))], mia=[(56., D(rot=1)), (56.13, D(y=8, rot=4.5, x=4, v=2.4)), (56.4, D(y=-2, rot=-2, x=-1, v=1.3)), (56.75, D(y=0, rot=0, x=0, yaw=1.4, brow=2))])),
  ("f4", 57.2, 60., D(head=[(57.2, D(rot=-2)), (57.9, D(rot=-4, yaw=-1.6, nod=.6)), (58.7, D(rot=-2.6, nod=-1, y=-1)), (59.3, D(rot=-3.6, nod=.4))], arm=[(57.2, D(rot=0)), (57.7, D(rot=-3, v=.7)), (58.8, D(rot=3.4, v=.5))])),
 ]
-C = {}; SPK = {"elias": "elias", "mia": "mia", "head": "bata"}
+C = {}; EYES, PARTS = eyes, parts; SPK = {"elias": "elias", "mia": "mia", "head": "bata"}
 def show(n, t):
     for j, (m, a, b, d) in enumerate(SHOW):
         if m == n and a-1e-6 <= t < b-1e-6:
@@ -54,13 +54,14 @@ def act(s, t, i, loud):
     n = getattr(s, "name", 0); d = show(n, t)
     if not d: return (lambda im: im), (lambda im: im)
     if not hasattr(s, "parts"): s.parts, s.gz = None, None
-    if s.gz is None: s.gz = eyes(s, n)
+    if s.gz is None: g_ = EYES(s, n); s.gz = g_ if isinstance(g_, dict) else {WHO.get(n): g_}
     if s.parts is None:
-        s.parts = parts(s, n)
+        s.parts = PARTS(s, n)
         if n == "f1": tidy(s, s.parts["mia"], 282, 316, 428, 600)
-    g = d.get(WHO.get(n), lambda t: {})(t)
     def look(im):
-        for z in s.gz: z(im, g.get("gx", 0)*.9, g.get("gy", 0))
+        for who, zs in s.gz.items():
+            g = d[who](t) if who in d else {}
+            for z in zs: z(im, g.get("gx", 0)*.9, g.get("gy", 0))
         return im
     def live(w, t):                                              # breathing, small life, and the voice moving the head
         v = dict(d[w](t)); z = sum(map(ord, w)); k = {"arm": 0, "head": .6}.get(w, 1.); l = float(loud[SPK[w]][max(0, i)]) if w in SPK and SPK[w] in loud else 0
@@ -70,8 +71,9 @@ def act(s, t, i, loud):
             if w in d: im = p(im, live(w, t), live(w, t-.12))
         return im
     return look, go
+CALM = {}
 def calm(n, t, body):                                           # the old soft pulls stay only as breathing of chest and cloth
-    f = dict(f0=(0, .6, .6), f1=(0, 0, .5), f2=(0, 0, 1), f3=(0, .8, .8), f4=(0, 0, .8, .8), c4a=(0, 1, .8, 1, 1, 0)).get(n)
+    f = dict(f0=(0, .6, .6), f1=(0, 0, .5), f2=(0, 0, 1), f3=(0, .8, .8), f4=(0, 0, .8, .8), c4a=(0, 1, .8, 1, 1, 0), **CALM).get(n)
     if not f: return body
     m = 3. if n != "c4a" else 4.; return [(float(np.clip(x*q, -m, m)), float(np.clip(y*q, -m, m))) for (x, y), q in zip(body, list(f)+[1]*9)]
 def lids(n, t, k):                                              # the upper lid follows the eye when it looks down
