@@ -61,3 +61,7 @@ Huling kuha: sa waiting shed, may naiwang lumang barya sa upuan. Kumislap ito. (
 4. Ospital: gising na si Elias, hawak ni Mia ang kamay
 
 **Boses:** parehong boses sina Mia, Elias, Tatay at ang bata.
+
+## Dagdag sa v3 (paglilinaw)
+- **29.0-31.8 s.** Barya sa palad, tapos alaala ng batang Mia na inaabot ang barya kay Tatay. MIA: "Barya ko 'to noon. Itinago ni Tatay."
+- **41.3-44.0 s.** Si Tatay sa manibela. TATAY: "Ako na rito, Elias. Umuwi ka na." Kinuha niya ulit ang manibela dahil hindi umaandar ang jeep nang walang drayber.

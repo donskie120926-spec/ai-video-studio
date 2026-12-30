@@ -108,7 +108,7 @@ Pasasakayin mo ba ang bata, o ililigtas mo si Elias? 💔 Sagot sa Episode 5.
 ```
 
 ## EPISODE 5 (wakas ng Season 1)
-**Video:** `05-ang-unang-pasahero/out/episode5_v2.mp4` · **Cover:** `upload/ep5_thumbnail.jpg`
+**Video:** `05-ang-unang-pasahero/out/episode5_v3.mp4` · **Cover:** `upload/ep5_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```

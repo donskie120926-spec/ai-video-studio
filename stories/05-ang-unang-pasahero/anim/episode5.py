@@ -6,10 +6,10 @@ from episode4 import *
 H = os.path.dirname(os.path.abspath(__file__)); engine.FINALS.insert(0, f"{H}/../frames/final")
 CUT = dict(hook=0, shout=.7, step=2.2, board=3.4, ask=5.2, bata=7.6, ghost=10.7, memo=13.2, sob=19.8, know=22.9, pair=26.6, coin=29.2, plead=31.6, give=35.2, merge=38.8, dawn=41.6, hosp=47.6, leave=55.1, last=57.2, end=60.); NAMES = list(CUT)
 M, E_, B_, T_ = "mia_A", "elias_A", "bata_B", "tatay_A"
-VO = [(E_, .4, 1.76, .78, "elias"), (M, .06, 1.78, 5.5, "mia"), (B_, .05, 2.5, 8.0, "bata"), (B_, 3.84, 5.6, 15.9, "bata"), (M, 2.0, 7.55, 20.4, "mia"), (E_, 3.05, 6.12, 32.0, "elias"), (M, 8.7, 11.78, 35.5, "mia"), (T_, .9, 3.04, 43.9, "tatay"), (E_, 7.6, 9.36, 49.7, "elias"), (M, 12.1, 15.12, 51.8, "mia")]
+VO = [(E_, .4, 1.76, .78, "elias"), (M, .06, 1.78, 5.5, "mia"), (B_, .05, 2.5, 8.0, "bata"), (B_, 3.84, 5.6, 15.9, "bata"), (M, 2.0, 7.55, 20.4, "mia"), ("mia_C", .08, 1.42, 28.95, "mia"), ("mia_C", 1.7, 3.05, 30.4, "mia"), (E_, 3.05, 6.12, 32.0, "elias"), (M, 8.7, 11.78, 35.5, "mia"), ("tatay_C", .15, 1.95, 41.3, "tatay"), ("tatay_C", 2.15, 3.1, 43.1, "tatay"), (T_, .9, 3.04, 44.25, "tatay"), (E_, 7.6, 9.36, 49.7, "elias"), (M, 12.1, 15.12, 51.8, "mia")]
 st.TAKES = f"{H}/../audio/takes"; st.WT = json.load(open(f"{H}/../audio/word_timings.json")); st.VO = VO
 st.GROUPS = {(M, .06): [2, 2], (B_, .05): [3, 3], (B_, 3.84): [3, 2], (M, 2.0): [1, 4], (E_, 3.05): [2, 5], (M, 8.7): [3, 4], (T_, .9): [3, 2], (M, 12.1): [3, 2]}
-st.KEY = {"Huwag", "sasakay!", "hinihintay", "Mia", "Sabay", "mag-isa,", "Elias...", "batang", "huwag.", "tatay", "ginastos.", "'yo", "bababa,", "anak.", "helmet", "Dalawa"}; st.CAPS = st.caps()
+st.KEY = {"Huwag", "sasakay!", "hinihintay", "Mia", "Sabay", "mag-isa,", "Elias...", "batang", "huwag.", "tatay", "ginastos.", "'yo", "bababa,", "anak.", "helmet", "Dalawa", "Barya", "Tatay.", "Elias.", "Umuwi"}; st.CAPS = st.caps()
 RS = 38.2                              # the rain stops when the fare is given
 def rt(t): q = min(max(t-RS, 0), 1.1); return min(t, RS)+q-q*q/2.2
 FULLW = [(0, 0), (720, 0), (720, 1275), (0, 1275)]
@@ -111,12 +111,16 @@ def shot(t, i):
     if n == "know":
         s = scene("c4a"); bl = max(blinks(t, (24.7,), .3), .35*sm(24.5, 24.9, t)*(1-sm(25.9, 26.3, t))); tr = .8*np.sin(t*41)*max(0, w(91, 1.3))
         f = s.frame(t, C((350, 640, 690, 0), (318, 610, 610, -.3)), [(1.2*w(92, .9)+tr, 2.2*br(1.9)-2.*mia+tr), (.5*np.sin(t*1.7), 0), (0, 3*br(2.))], [bl, bl], mouth=.30+.62*mia, gain=lamp, shake=.6, tr=rt(t), tv=60., post=lambda im, t: tear(tear(im, [(506, 412), (512, 455), (512, 520), (506, 585), (496, 618)], (t-23.4)/2.3, 3.4), [(322, 412), (318, 460), (322, 520), (344, 582)], (t-24.5)/2., 3.2))
-    if n == "coin":
+    if n == "coin" and t >= FLASH:     # little Mia gives her fare, her father closes his hand on it
+        s = scene("d4"); warm = .5; g = sm(30.5, 31.3, t)
+        f = s.frame(t, ease([(FLASH, (350, 690, 540, .3)), (31.6, (368, 735, 440, -.3))], t), [(-6*g+.6*w(51, .8), -8*g+.6*w(52, .8)), (.6*w(53, .9), 1.*w(54, .9)+2*g), (2*np.sin(t*1.5), 0)], shake=.4, tr=t*.8, over=.10, post=lambda im, t: glow(glow(im, 370, 775, 24, (255, 248, 220), .9*np.exp(-((t-30.75)/.2)**2)), 415, 380, 210, (255, 196, 110), .10+.04*np.sin(t*2)))
+        f = motes(f, t, 40, (255, 225, 160), .6, 150)*F32([.94, .98, 1.03]); f = white(f, max(1-sm(FLASH, FLASH+.3, t), sm(31.4, 31.6, t)**1.5), CW)
+    if n == "coin" and t < FLASH:
         s = scene("e2"); g = np.exp(-((t-30.2)/.4)**2); o = sm(29.2, 30., t); warm = .3
-        f = s.frame(t, ease([(29.2, (360, 650, 690, -2)), (30.6, (362, 700, 610, 0)), (31.6, (366, 712, 585, .4))], t), [(1.2*w(61, .9), 1.4*w(63, .8)+6*(1-o)), (6*(1-o)+1.2*w(64, .8), 10*(1-o)), (-5*(1-o), 1.*w(65, .8))], gain=lamp*(.75+.25*o), shake=.7, post=lambda im, t: glow(glow(im, 392, 690, 30, (255, 244, 214), .75*g), 350, 645, 160, (255, 220, 150), .2*g+.05)); f = motes(f, t, 22, (255, 230, 180), .5, 60)
+        f = s.frame(t, ease([(29.2, (360, 650, 690, -2)), (30.6, (362, 700, 610, 0)), (31.6, (366, 712, 585, .4))], t), [(1.2*w(61, .9), 1.4*w(63, .8)+6*(1-o)), (6*(1-o)+1.2*w(64, .8), 10*(1-o)), (-5*(1-o), 1.*w(65, .8))], gain=lamp*(.75+.25*o), shake=.7, post=lambda im, t: glow(glow(im, 392, 690, 30, (255, 244, 214), .75*g), 350, 645, 160, (255, 220, 150), .2*g+.05)); f = motes(f, t, 22, (255, 230, 180), .5, 60); f = white(f, sm(FLASH-.16, FLASH, t)**1.5, CW)
     if n == "dawn":
-        s = scene("g3"); warm = .35; bl = blinks(t, (43.3, 46.4), .34); g = 1.+6.6*tat if tat > .05 else 0
-        cam = ease([(41.6, (508, 396, 410, 0)), (42.7, (508, 396, 410, 0)), (44.0, (382, 545, 600, 0)), (47.6, (394, 530, 570, 0))], t)
+        s = scene("g3"); warm = .35; bl = blinks(t, (43.0, 46.75), .3); g = 1.+6.6*tat if tat > .05 else 0
+        cam = ease([(41.6, (430, 500, 560, 0)), (42.9, (384, 545, 600, 0)), (47.6, (394, 530, 570, 0))], t)
         def post(im, t): im = talk(im, 270, 551, 34, 5, 4., g, 42); im = tear(im, [(222, 474), (218, 498), (219, 526), (224, 556)], (t-45.2)/2.2, 2.4); return glow(im, 510, 455, 100, (255, 226, 160), .06+.03*np.sin(t*1.4))
         f = s.frame(t, cam, [(1.*w(41, .4), 1.6*br(3.8)+.9*tat), (.3*w(42, .4), 2.*br(3.8)), (3.2*np.sin(t*1.25), 0)], [bl, bl], shake=.35, post=post); f = motes(f, t, 40, (255, 232, 176), .6, 22); f = white(f, max(1-sm(41.6, 42.4, t), sm(46.8, 47.6, t)**1.4), CW)
     if n == "hosp":
@@ -142,6 +146,7 @@ def clean(s):                         # the painted rain is wiped from the last 
     m = poly((s.H, s.W), [(388, 440), (480, 400), (640, 395), (672, 450), (650, 690), (400, 690)], 6)[..., None]
     for a in ("im", "plate"): v = getattr(s, a); b = cv2.medianBlur(np.clip(v, 0, 255).astype(np.uint8), 21).astype(F32); setattr(s, a, v*m+b*(1-m))
     s.cl = 1
+FLASH = 30.25
 COIN = (505, 601, 7.5)
 def sound():
     n = int(D*SR); T = np.arange(n)/SR; v = st.track().astype(float); e = np.sqrt(np.convolve(v**2, np.ones(4800)/4800, "same")); act = e > e.max()*.12; duck = np.convolve((e > e.max()*.08).astype(float), np.ones(9600)/9600, "same"); cur = lambda *k: np.interp(T, *zip(*k))
@@ -163,7 +168,7 @@ def sound():
     for x in np.sort(r.uniform(13.6, 19.2, 9)): t = np.arange(int(.16*SR))/SR; z = r.uniform(3000, 4200); A(np.sin(6.283*(z*t+900*np.sin(30*t)*t))*np.sin(np.pi*t/.16)**2, x, .0035)      # birds
     A(hit(1.8), 19.8, .06); A(rustle(.4, 14), 19.95, .010); A(pad((220, 262, 330), 7.4), 19.9, .0050); A(hit(2.2), 24.4, .06); A(pad((165, 196, 247, 330), 5.), 24.4, .0055)
     for x in (26.75, 28.05): A(chime((988, 1319), 1.6), x, .006)
-    A(rustle(.4, 16), 29.2, .012); A(chime((988, 1319, 1976), 2.6, 1.6), 29.95, .011); A(pad((196, 262, 330), 6.4), 29.2, .0050); A(pad((262, 330, 392, 494), 6.), 35.2, .0060); A(coin(), 38.45, .030) if callable(coin) else None
+    A(rustle(.4, 16), 29.2, .012); A(chime((988, 1319, 1976), 2.6, 1.6), 29.95, .011); A(pad((196, 262, 330), 6.4), 29.2, .0050); A(whoosh(.7, 25), 29.95, .010); A(pad((262, 330, 392, 494), 6.), 35.2, .0060); A(coin(), 38.45, .030) if callable(coin) else None
     A(hit(2.), 38.8, .07); A(rise(2.2, 31), 39.2, .030); A(chime((1318, 1568, 1976, 2349, 2637), 2.8, 1.2), 40.4, .012); A(pad((262, 330, 392, 523, 659), 8.4), 40.6, .0085)
     for x in np.sort(r.uniform(42.2, 59., 26)): t = np.arange(int(.16*SR))/SR; z = r.uniform(3000, 4200); A(np.sin(6.283*(z*t+900*np.sin(30*t)*t))*np.sin(np.pi*t/.16)**2, x, .0032)
     A(chime((784, 988, 1319), 2.6, 1.4), 43.2, .006); A(pad((196, 294, 392, 494), 8.4), 47.2, .0065)
