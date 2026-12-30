@@ -19,11 +19,13 @@ def run(m, st, ranges, rigs, view=(0, 300, 1080)):
         TR[p] = mo.track([w for w in words if who(w[1]) == p], st.openness(p), st.N); g = np.exp(-(np.arange(-9, 10)/3.2)**2/2); LOUD[p] = np.convolve(st.openness(p), g/g.sum(), 'same')
     def wrap(f):
         def g(n):
-            s = f(n); s.rig, s.side, s.brows = [], [], None
+            s = f(n)
+            if hasattr(s, 'rig'): return s
+            s.rig, s.side, s.brows, s.name = [], [], None, n
             for x in R.get(n, ()): x(s)
             return s
         return g
-    for q in {id(x): x for x in (m, st)}.values():
+    for q in {id(x): x for x in [m, st]+[z for q, z in sys.modules.items() if q.startswith('episode')]}.values():
         for nm in [z for z in vars(q) if z == "mk" or (z.startswith("mk") and z[2:].isdigit())]:
             if not getattr(getattr(q, nm), "_t", 0): g = wrap(getattr(q, nm)); g._t = 1; setattr(q, nm, g)
     fr, lp = Scene.frame, Scene.lips
