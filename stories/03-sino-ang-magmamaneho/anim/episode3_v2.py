@@ -10,8 +10,14 @@ e.talk = lambda im, *a, **k: im; _fr = Scene.frame                              
 def fr3(s, t, cam, body=(), *a, **k):
     if getattr(s, "name", 0) == "d3":                 # the jolt shakes the whole jeep, faces are not pulled like a lens
         j = np.exp(-(t-3.2)*4)+.7*np.exp(-abs(t-4.6)*7); cam = (cam[0]+13*np.sin(t*7)*j, cam[1]-9*j, cam[2], cam[3]+1.1*np.sin(t*7+.6)*j); body = [(.18*x, .18*y) for x, y in body]
+    if getattr(s, "name", 0) == "d5": body = [(.35*body[0][0], 0), (0, 0), (0, 0)]
     if getattr(s, "name", 0) == "c4a": body = [(x, min(y, 4.)) for x, y in body]
     return _fr(s, t, cam, body, *a, **k)
 Scene.frame = fr3
+import wheel; WH = []
+def steer(im, a):                      # the wheel and its towel turn as one solid piece, seat and dashboard stay still
+    if not WH: WH.append(wheel.Wheel(e.scene("d5").im))
+    return WH[0](im, .62*a)
+e.steer = steer
 c = e.CUT; f = lambda a, b: (round(c[a]*30), round(c[b]*30))
-run(e, st, [f("jolt", "towel"), f("drive", "shed"), f("fade", "coin"), f("turn", "moto"), f("binata", "end")], RIGS)
+run(e, st, [f("hook", "jolt"), f("jolt", "towel"), f("towel", "drive"), f("drive", "shed"), f("fade", "coin"), f("turn", "moto"), f("binata", "end")], RIGS)
