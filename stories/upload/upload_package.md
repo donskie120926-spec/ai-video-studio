@@ -87,7 +87,7 @@ Sino ang binatang may helmet? 👀 Balikan ang Episode 1, may bakas siya roon.
 ```
 
 ## EPISODE 4
-**Video:** `04-sino-ang-kasama-ko/out/episode4_v2.mp4` · **Cover:** `upload/ep4_thumbnail.jpg`
+**Video:** `04-sino-ang-kasama-ko/out/episode4_v3.mp4` · **Cover:** `upload/ep4_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
