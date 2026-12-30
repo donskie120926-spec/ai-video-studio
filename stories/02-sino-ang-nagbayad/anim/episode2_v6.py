@@ -3,7 +3,7 @@ python3 episode2_v6.py cuts NAME... | still NAME X Y W T... | chunks | chunk J |
 import sys; CMD, sys.argv[1:] = sys.argv[1:], ["none"]
 import os, subprocess, cv2, numpy as np
 import episode2_v3 as v3, episode2 as e, story as st, talk, perform2 as p2, perform as p4
-from engine import Scene, K
+from engine import Scene, K, poly
 F32 = np.float32; T = os.environ.get("OUT2", "/tmp/claude-0/s/336841729364/scratchpad/ep2x"); os.makedirs(T, exist_ok=True); base = Scene.frame
 def lid(s, im, q, b):                      # an eye cut by the edge of the picture gets a mirrored margin first
     if q[0]+q[2]*1.8 < 720: s.paintlid(im, q, b); return
@@ -13,6 +13,7 @@ def lid(s, im, q, b):                      # an eye cut by the edge of the pictu
 def frame(s, t, cam, body=(), blink=(), mouth=1., **k):
     i = talk.CUR[0]; s.name = {"A": "c1a"}.get(s.name, s.name); n = s.name; s.side, s.brows, s.mouth = [], None, None; post = k.pop("post", None)
     if hasattr(s, "run"): s.src0 = s.run.src
+    if n == "d3" and not hasattr(s, "hood"): s.hood = 1; s.glass = s.glass*(1-poly(s.im.shape[:2], [(560, 560), (600, 546), (640, 544), (682, 572), (694, 586), (694, 660), (560, 660)], 1.2))[..., None]      # no rain on her hood
     look, act = p4.act(s, t, i, talk.LOUD)
     if n in p2.SIDE and not hasattr(s, "sd"): w, f = p2.SIDE[n]; s.sd = (w, f())
     own = dict(getattr(s, "lids", ()) or ())
