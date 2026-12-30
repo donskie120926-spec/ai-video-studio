@@ -24,7 +24,7 @@ Kung sumakay ka ng jeep at ang tatay mo ang drayber, bababa ka pa ba? 💔 Episo
 ```
 
 ## EPISODE 1
-**Video:** `01-hindi-ka-pa-rito-bababa/out/episode1_v2.mp4` · **Cover:** `upload/ep1_thumbnail.jpg`
+**Video:** `01-hindi-ka-pa-rito-bababa/out/episode1_v3.mp4` · **Cover:** `upload/ep1_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
