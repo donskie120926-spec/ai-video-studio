@@ -2,6 +2,7 @@
 Shapes come from the letters of each Tagalog word (its timing is known) and are scaled by how loud the voice is."""
 import cv2, numpy as np
 F32 = np.float32; K = 1536/720
+OPEN = .66                 # how far mouths open while speaking (1 was too big for the user)
 #        open  width round teeth press
 V = dict(rest=(0, .93, 0, 0, 0), M=(0, .92, 0, 0, 1), A=(48, .98, .12, 1, 0), E=(26, 1.03, 0, 1, 0), I=(15, 1.08, 0, 1, 0), O=(34, .70, .9, .35, 0), U=(17, .56, 1, .1, 0), C=(9, .98, 0, 1, 0), S=(6, 1.04, 0, 1, 0), L=(14, .97, 0, .8, 0))
 L2V = dict(a="A", e="E", i="I", o="O", u="U", m="M", b="M", p="M", w="U", y="I", s="S", l="L", n="C", d="C", t="C", r="C", k="C", g="C", G="C", h="C")
@@ -13,7 +14,7 @@ def track(words, loud, n, fps=30, lead=.035):   # words = [(text, start, end)] i
             P[(T >= x-lead) & (T < y-lead)] = V[L2V[c]]
             if c in "mbp": shut = np.maximum(shut, np.exp(-(np.maximum(abs(T-(x+y)/2+lead)-.018, 0)/.024)**2))
     g = np.exp(-(np.arange(-14, 15)/(f*fps*.024))**2/2); g /= g.sum(); P = np.stack([np.convolve(np.pad(P[:, i], 14, "edge"), g, "valid") for i in range(5)], 1)
-    l = np.interp(T, np.arange(n)/fps, loud); P[:, 0] *= np.clip(.50+.68*l, .50, 1.12)*(1-shut); P[:, 4] = np.maximum(P[:, 4]*.6, shut); return P[::f]
+    l = np.interp(T, np.arange(n)/fps, loud); P[:, 0] *= OPEN*np.clip(.50+.68*l, .50, 1.12)*(1-shut); P[:, 4] = np.maximum(P[:, 4]*.6, shut); return P[::f]
 class Mouth:
     def __init__(s, scene, x, y, wl, wr, tilt, erase, jaw, open0, cols, size=1., ut=1., lt=1., share=.26, amp=1., te=1., sad=0.):
         """x, y = middle of the lip seam (under the nose); wl, wr = half widths; erase = polygon; jaw = (x, chin y, half width); open0 = opening in the painting;
