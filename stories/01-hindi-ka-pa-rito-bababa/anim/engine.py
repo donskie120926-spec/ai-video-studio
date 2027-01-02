@@ -24,12 +24,14 @@ def poly(shape, pts, blur=0):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
 from plastic import Sheet
 from curtains import ROLLS, SHEETS
+CALM = ("c5b", "e1", "f1", "g1")      # talks in the jeep: the camera does not tremble
+MIRROR = set()      # pictures shown the other way round (Episodes 3-5: Mia sits on the left of who she talks to)
 
 class Scene:
     def __init__(s, name, windows=(), solid=(), occ=(), vp=(360, 400), flow=1, speed=.8, blue=14, blobs=(), hand=None, hide=(), eyes=(), mouth=None, lamp=None, rain=1., signs=(), mode="flow", med=15):
-        im = cv2.imread(next(p for p in (f"{d}/{name}.png" for d in FINALS) if os.path.exists(p)))
+        im = cv2.imread(next(p for p in (f"{d}/{name}{'_m' if name in MIRROR else ''}.png" for d in FINALS) if os.path.exists(p)))
         for q, o in signs: im = np.asarray(paint(Image.fromarray(im[..., ::-1]), [(x*K, y*K) for x, y in q], "ink", **o))[..., ::-1].copy()
-        s.im = im.astype(F32); s.H, s.W = im.shape[:2]; sh = (s.H, s.W)
+        s.flip = name in MIRROR; s.im = im.astype(F32); s.H, s.W = im.shape[:2]; sh = (s.H, s.W)
         s.vp = np.array(vp)*K; s.flow = flow; s.speed = speed; s.eyes = eyes; s.mouth = mouth; s.lamp = lamp; s.rain = rain
         g = np.zeros(sh, F32)
         for w in windows: g = np.maximum(g, poly(sh, w))
@@ -84,6 +86,7 @@ class Scene:
         return out[..., None]*np.array([1., .93, .85], F32)*.75*s.rain
     def frame(s, t, cam, body=(), blink=(), mouth=1., gain=1., post=None, shake=1., tv=None, tr=None, over=0.):
         """cam = (centre x, centre y, width in scene units, tilt in degrees); body = [(dx, dy)] for each weight map."""
+        if s.name == "c5b": cam = (368, 600, 690, 0)      # Tatay speaks: wheel, mirror and seats stand still
         lim = lambda c, h, full: min(max(c, h), full-h) if 2*h < full else full/2; cam = (lim(cam[0], cam[2]/2+3, s.W/K), lim(cam[1], cam[2]*8/9+4, s.H/K))+tuple(cam[2:])   # the view stays inside the picture
         tr = t if tr is None else tr; dr = s.drops
         if s.mode == "crawl": o = int(tr*60*K) % s.H; dr = np.roll(dr, o, 0)
@@ -92,9 +95,13 @@ class Scene:
         if s.paint:
             for e, b in zip(s.eyes, blink):
                 if b > .03: s.paintlid(src, e, float(b))
+        b4 = src.copy() if s.name == "c2b" and s.sheets else None
         for q in s.sheets: src = q(src, t)       # the clear plastic, let down against the rain
+        if b4 is not None:                       # her hair is in front of the plastic
+            if not hasattr(s, "hair"): x0, y0, x1, y1 = s.hb = [int(v*K) for v in (505, 465, 718, 540)]; h = cv2.morphologyEx((s.im[y0:y1, x0:x1].max(2) < 88).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9))); n, l, st, _ = cv2.connectedComponentsWithStats(h); h = cv2.morphologyEx((l == 1+st[1:, 4].argmax()).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((25, 25))); s.hair = cv2.GaussianBlur(cv2.dilate(h, np.ones((5, 5))).astype(F32), (0, 0), 1.2)[..., None]
+            x0, y0, x1, y1 = s.hb; src[y0:y1, x0:x1] = src[y0:y1, x0:x1]*(1-s.hair)+b4[y0:y1, x0:x1]*s.hair
         if post: src = post(src, t)
-        cx, cy, w, rot = cam; cx += shake*.9*wob(t, 1, 1.1); cy += shake*(1.3*wob(t, 2, 1.3)+.35*np.sin(t*47)*max(0, wob(t, 3, .8))); rot += .16*shake*wob(t, 4, .8)
+        cx, cy, w, rot = cam; shake = 0 if s.name in CALM else shake; cx += shake*.9*wob(t, 1, 1.1); cy += shake*(1.3*wob(t, 2, 1.3)+.35*np.sin(t*47)*max(0, wob(t, 3, .8))); rot += .16*shake*wob(t, 4, .8)
         z = w*K/OW; c, q = np.cos(np.radians(rot))*z, np.sin(np.radians(rot))*z
         X, Y = np.meshgrid(np.arange(0, OW+4, 4, dtype=F32), np.arange(0, OH+4, 4, dtype=F32))
         mx = cx*K+(X-OW/2)*c-(Y-OH/2)*q; my = cy*K+(X-OW/2)*q+(Y-OH/2)*c
@@ -107,6 +114,7 @@ class Scene:
             if b > .01 and not s.paint: s.lid(mx, my, e, b)
         if s.mouth and abs(mouth-1) > .01: s.lips(mx, my, s.mouth, mouth)
         o = cv2.remap(src, mx, my, cv2.INTER_CUBIC if z < 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        if s.flip: o = o[:, ::-1]
         return np.clip(o, 0, 255)*gain
     def local(s, mx, my, x, y, hw, deg, ext):
         r = (hw*1.5+ext)*K; m = (abs(mx-x*K) < r) & (abs(my-y*K) < r)

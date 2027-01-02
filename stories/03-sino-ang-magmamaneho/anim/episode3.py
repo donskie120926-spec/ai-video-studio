@@ -8,7 +8,7 @@ CUT = dict(hook=0, jolt=3.2, towel=5.6, drive=8.9, shed=14.2, fade=16.2, plead=2
 M, T_, N_, B_ = "mia_A", "tatay_A", "nanay_A", "binata_A"
 VO = [(M, .1, 2.2, .35, "mia"), (N_, .02, 1.85, 6.9, "nanay"), (N_, 2., 4.0, 9.25, "nanay"), (M, 3.95, 6.75, 11.35, "mia"), (N_, 5.4, 7.05, 16.6, "nanay"), (N_, 7.2, 8.6, 18.7, "nanay"), (M, 7.88, 9.2, 25.2, "mia"), (M, 9.3, 10.9, 26.8, "mia"),
       (T_, .1, 2.08, 33.2, "tatay"), (T_, 3.55, 5.62, 36.5, "tatay"), (T_, 6.94, 8.4, 39.5, "tatay"), (N_, 9.48, 12.64, 46.6, "nanay"), (M, 12.15, 13.2, 50.7, "mia"), (B_, .2, .8, 55.45, "binata"), (B_, 3.15, 4.88, 56.35, "binata")]
-st.TAKES = f"{H}/../audio/takes"; st.WT = json.load(open(f"{H}/../audio/word_timings.json")); st.VO = VO; st.CUT = dict(c4a=-1, c4b=-1)
+import engine; engine.MIRROR.add("c4a"); st.TAKES = f"{H}/../audio/takes"; st.WT = json.load(open(f"{H}/../audio/word_timings.json")); st.VO = VO; st.CUT = dict(c4a=-1, c4b=-1)
 st.GROUPS = {(M, .1): [2, 1], (N_, 2.): [2, 3], (M, 3.95): [2, 3], (N_, 5.4): [3, 1], (N_, 9.48): [1, 6], (T_, .1): [4, 1], (T_, 3.55): [2, 2]}; st.KEY = {"nagmamaneho!", "nagbayad.", "drayber.", "huwag!", "Barya", "ginastos,", "Sampung", "Bayad", "dalawa.", "motor?", "Sinong", "Mia.", "ikaw", "Nakalimutan"}
 st.CAPS = st.caps()
 def caption(im, t):                    # like the first episodes, but long lines shrink to stay inside the picture
