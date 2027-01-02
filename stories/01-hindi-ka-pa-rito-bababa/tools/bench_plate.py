@@ -8,22 +8,23 @@ def cut(im,polys,box=(200,425)):
     for p in polys:
         t=pl(p+[(p[-1][0],430),(p[0][0],430)]); g=np.full((H,W),cv2.GC_BGD,np.uint8); g[cv2.dilate(t,K(13))>0]=cv2.GC_PR_BGD; g[t>0]=cv2.GC_PR_FGD; g[cv2.erode(t,K(17))>0]=cv2.GC_FGD
         x,y,w,h=cv2.boundingRect(t); s=np.s_[max(0,y-60):min(H,y+h+20),max(0,x-60):x+w+60]; a=g[s].copy(); cv2.grabCut(im[s].copy(),a,None,np.zeros((1,65)),np.zeros((1,65)),4,cv2.GC_INIT_WITH_MASK)
-        b=((a==1)|(a==3)).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(b); b=(l==1+st[1:,4].argmax()).astype(np.uint8); b=cv2.morphologyEx(b,cv2.MORPH_CLOSE,K(4)); out[s]=np.maximum(out[s],b)
+        b=((a==1)|(a==3)).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(b); b=(l==1+st[1:,4].argmax()).astype(np.uint8); b=cv2.morphologyEx(b,cv2.MORPH_CLOSE,K(4)); c=im[s].astype(int); rim=b-cv2.erode(b,K(16)); rim[yy[s]>1075]=0; blue=((c[...,0]>c[...,2]+14)&(c.mean(2)>62)).astype(np.uint8); b=np.where((rim>0)&(cv2.dilate(blue,K(1))>0),0,b).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(b); b=(l==1+st[1:,4].argmax()).astype(np.uint8); out[s]=np.maximum(out[s],b)
     return cv2.GaussianBlur(out,(0,0),1.2)
 me=[(63,389),(67,338),(84,304),(114,289),(148,289),(182,304),(200,338),(206,389)]
 na=[(286,389),(288,364),(299,338),(305,287),(326,258),(360,249),(394,262),(416,291),(418,330),(407,364),(440,389)]
 hole=cv2.dilate(pl(me)|pl(na),K(16)); hole[int(382*S):]=0
-hole|=cv2.dilate(pl([(200,300),(213,325),(217,345),(214,362),(206,375)]),K(8))|cv2.dilate(pl([(300,290),(284,315),(279,340),(280,360),(290,375)]),K(8)); hole[int(385*S):]=0
+hole|=cv2.dilate(pl([(200,300),(213,325),(217,345),(214,362),(206,375)]),K(8))|cv2.dilate(pl([(300,290),(284,315),(279,340),(280,360),(290,375)]),K(8)); hole|=cv2.dilate(pl([(418,295),(430,318),(428,350),(414,372)])|pl([(67,335),(58,350),(57,378),(66,386)]),K(5)); hole[int(385*S):]=0
 hole|=cv2.dilate(pl([(190,298),(203,304),(205,322),(192,318)])|pl([(303,262),(290,275),(288,300),(300,300)]),K(6))
+inp=cv2.resize(cv2.inpaint(cv2.resize(e,(W//4,H//4),interpolation=cv2.INTER_AREA),cv2.resize(hole,(W//4,H//4),interpolation=cv2.INTER_NEAREST),5,cv2.INPAINT_TELEA),(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
 b0,b1=int(221*S),int(272*S); span=b1-b0; u=np.mod(xx-b0,2*span); u=np.where(u>span,2*span-u,u)+b0
 fl=cv2.remap(e,u.astype(np.float32),yy,cv2.INTER_LINEAR).astype(np.float32)
 lx,ly=xx/1.6,(yy-500)/1.6; q=np.abs(lx-475)/(ly+30).clip(1); st=lambda t,w=.006:np.clip((q-t)/w+.5,0,1)[...,None]
 seam=lambda t,w:np.exp(-((q-t)/w)**2)[...,None]
 g=np.clip((ly-150)/260,0,1)[...,None]; rr=cv2.GaussianBlur(np.random.default_rng(2).normal(0,1,(H,W)).astype(np.float32),(0,0),9); rr=(rr/rr.std())[...,None]
-seatc=np.array([44,58,104.])*(1-g)+np.array([34,40,78.])*g+rr*2; seatc=seatc*(1+.55*seam(.478,.012))
+ref=e[int(690*1.0)+110:850,520:580].reshape(-1,3).mean(0); br=np.array([46,60,110.]); seatc=(ref*.45+br*.55)*(1-g)+br*.72*g+rr*2; seatc=seatc*(1+.55*seam(.478,.012))
 under=np.array([30,26,25.])+rr*1
 fill=fl*(1-.45*np.exp(-(np.clip(.31-q,0,1)/.03))[...,None]); t=st(.312); fill=fill*(1-t)+under*t; t=st(.415); fill=fill*(1-t)+np.array([62,62,62.])*t; t=st(.424); fill=fill*(1-t)+seatc*.55*t; t=st(.462); fill=fill*(1-t)+seatc*t
-fill=cv2.GaussianBlur(fill.astype(np.float32),(0,0),1.5)
+ft=np.clip((q-.72)/.12,0,1)[...,None]; fill=fill*(1-ft)+inp*ft; fill=cv2.GaussianBlur(fill.astype(np.float32),(0,0),1.5)
 m=cv2.GaussianBlur(hole.astype(np.float32),(0,0),3)[...,None]; P=e*(1-m)+fill*m; cv2.imwrite('plate.png',P.clip(0,255).astype(np.uint8))
 fM=[(66,392),(66,360),(68,340),(72,318),(80,300),(92,285),(108,277),(130,275),(155,280),(175,290),(196,300),(190,305),(198,318),(203,335),(203,350),(204,360),(200,370),(200,392)]
 fE=[(272,392),(275,383),(300,365),(318,360),(316,348),(305,340),(301,320),(300,310),(294,299),(293,285),(289,276),(300,262),(305,248),(320,240),(345,228),(372,225),(385,235),(400,240),(410,255),(419,266),(414,275),(418,290),(414,300),(413,322),(405,345),(398,348),(395,360),(415,365),(435,385),(445,392)]
