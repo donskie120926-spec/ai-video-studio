@@ -26,7 +26,7 @@ Kung sumakay ka ng jeep at ang tatay mo ang drayber, bababa ka pa ba? 💔 Episo
 ```
 
 ## EPISODE 1
-**Video:** `01-hindi-ka-pa-rito-bababa/out/episode1_v7.mp4` · **Cover:** `upload/ep1_thumbnail.jpg`
+**Video:** `01-hindi-ka-pa-rito-bababa/out/episode1_v8.mp4` · **Cover:** `upload/ep1_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
@@ -47,7 +47,7 @@ Kaninong kamay ang nag-abot ng barya? 👀 Hulaan mo bago lumabas ang Episode 2.
 ```
 
 ## EPISODE 2
-**Video:** `02-sino-ang-nagbayad/out/episode2_v7.mp4` · **Cover:** `upload/ep2_thumbnail.jpg`
+**Video:** `02-sino-ang-nagbayad/out/episode2_v8.mp4` · **Cover:** `upload/ep2_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
@@ -68,7 +68,7 @@ Kung ikaw si Mia, uupo ka ba sa puwesto ng drayber? 🚌 Sagot sa Episode 3.
 ```
 
 ## EPISODE 3
-**Video:** `03-sino-ang-magmamaneho/out/episode3_v6.mp4` · **Cover:** `upload/ep3_thumbnail.jpg`
+**Video:** `03-sino-ang-magmamaneho/out/episode3_v7.mp4` · **Cover:** `upload/ep3_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
