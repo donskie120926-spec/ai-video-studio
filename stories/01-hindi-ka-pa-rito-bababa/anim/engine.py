@@ -84,6 +84,7 @@ class Scene:
         return out[..., None]*np.array([1., .93, .85], F32)*.75*s.rain
     def frame(s, t, cam, body=(), blink=(), mouth=1., gain=1., post=None, shake=1., tv=None, tr=None, over=0.):
         """cam = (centre x, centre y, width in scene units, tilt in degrees); body = [(dx, dy)] for each weight map."""
+        lim = lambda c, h, full: min(max(c, h), full-h) if 2*h < full else full/2; cam = (lim(cam[0], cam[2]/2+3, s.W/K), lim(cam[1], cam[2]*8/9+4, s.H/K))+tuple(cam[2:])   # the view stays inside the picture
         tr = t if tr is None else tr; dr = s.drops
         if s.mode == "crawl": o = int(tr*60*K) % s.H; dr = np.roll(dr, o, 0)
         ra = s.rainlayer(tr) if s.rain else 0.

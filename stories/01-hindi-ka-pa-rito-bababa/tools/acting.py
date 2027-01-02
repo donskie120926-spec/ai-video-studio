@@ -35,9 +35,9 @@ class Part:
                 if col is None: continue
                 t = np.zeros((h, w), np.uint8); cv2.polylines(t, [v], True, 255, 4, cv2.LINE_AA, 3) if line else cv2.fillPoly(t, [v], 255, cv2.LINE_AA, 3); t = cv2.GaussianBlur(t.astype(F32)/255, (0, 0), .9)[..., None]; s.bk = [s.bk[0]*(1-t)+col*t, s.bk[1]*(1-t)+t]
         s.bk = s.bk if len(back) else None
-    def behind(s, p):                          # what is behind the edge of the cut-out, from this very frame
-        h, w = p.shape[:2]; f = cv2.resize(p, (w//4, h//4), interpolation=cv2.INTER_AREA); num, den = 0, 0
-        for r in (2, 5, 12, 40): q = 10.**-(3*np.log2(r)); num = num+cv2.GaussianBlur(f*s.know[..., None], (0, 0), r, sigmaY=r*s.fl)*q; den = den+cv2.GaussianBlur(s.know, (0, 0), r, sigmaY=r*s.fl)*q
+    def behind(s, p, know=None):                          # what is behind the edge of the cut-out, from this very frame
+        know = s.know if know is None else know; h, w = p.shape[:2]; f = cv2.resize(p, (w//4, h//4), interpolation=cv2.INTER_AREA); num, den = 0, 0
+        for r in (2, 5, 12, 40): q = 10.**-(3*np.log2(r)); num = num+cv2.GaussianBlur(f*know[..., None], (0, 0), r, sigmaY=r*s.fl)*q; den = den+cv2.GaussianBlur(know, (0, 0), r, sigmaY=r*s.fl)*q
         return cv2.resize((num/np.maximum(den, 1e-20)[..., None]).astype(F32), (w, h), interpolation=cv2.INTER_CUBIC)
     def __call__(s, im, now, late=None):       # now = dict(rot, x, y, yaw, nod, brow, frown); late = the same a moment ago, for hair and cloth near the joint
         g = lambda d, k: float(d.get(k, 0)); late = late or now
@@ -55,7 +55,7 @@ class Part:
         for j, (bx, by, rx, ry, side) in enumerate(s.br):                     # side: +1 when the inner end is to the right
             u, v = (qx-bx)/rx, (qy-by)/ry; e = np.exp(-(u*u+v*v)**1.5); m = .16*ry; uy = uy+e*m*np.tanh((g(now, "brow")*(.45+.55*np.tanh(u*side*1.6))-g(now, "frown"))/m)
         A = lambda v, o: ((v)*K-o-.0).astype(F32); C = cv2.remap(p, A(ux, x0), A(uy, y0), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); al = cv2.remap(s.a, A(qx, x0), A(qy, y0), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[..., None]
-        u = s.behind(p); u = u if s.bk is None else u*(1-s.bk[1])+s.bk[0]; o = p*(1-s.big)+u*s.big; o = o*(1-al)+C*al; o = p*(1-s.mix)+o*s.mix; im[y0:y1, x0:x1] = o*(1-s.fr)+p*s.fr; return im
+        u = s.behind(p); u = u if s.bk is None else u*(1-s.bk[1])+s.bk[0]+(s.bk[1]*s.behind(p-s.ref, s.kn) if hasattr(s, 'ref') else 0); o = p*(1-s.big)+u*s.big; o = o*(1-al)+C*al; o = p*(1-s.mix)+o*s.mix; im[y0:y1, x0:x1] = o*(1-s.fr)+p*s.fr; return im
 class Gaze:
     def __init__(s, im, opening, iris):       # opening = the eye between the lash lines; iris = (x, y, rx, ry)
         lo, hi = np.min(opening, 0)-6, np.max(opening, 0)+6; s.b = x0, y0, x1, y1 = [int(v*K) for v in (*lo, *hi)]; p = im[y0:y1, x0:x1].astype(F32); Y, X = np.mgrid[y0:y1, x0:x1].astype(F32)/K; m = np.zeros(X.shape, np.uint8); cv2.fillPoly(m, [np.round((np.array(opening)*K-[x0, y0])*8).astype(np.int32)], 255, cv2.LINE_AA, 3); s.o = cv2.GaussianBlur(m.astype(F32)/255, (0, 0), .8)[..., None]
