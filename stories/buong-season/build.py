@@ -2,7 +2,7 @@
 import os, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); R = f"{H}/.."; CRF = sys.argv[1] if len(sys.argv) > 1 else "22"
 #        file, last second used (just before its card), join to the next one, seconds of the join
-EP = [("01-hindi-ka-pa-rito-bababa/out/episode1_v9", 2.7, "fadeblack", .6), ("02-sino-ang-nagbayad/out/episode2_v9", 58.0, "fade", .4), ("03-sino-ang-magmamaneho/out/episode3_v8", 58.35, "fade", .25),
+EP = [("01-hindi-ka-pa-rito-bababa/out/episode1_v9", 58.45, "fadeblack", .6), ("02-sino-ang-nagbayad/out/episode2_v9", 58.0, "fade", .4), ("03-sino-ang-magmamaneho/out/episode3_v8", 58.35, "fade", .25),
       ("04-sino-ang-kasama-ko/out/episode4_v5", 58.0, "fade", .4), ("05-ang-unang-pasahero/out/episode5_v6", 60., None, 0)]
 g = []; at = 0.
 for i, (f, e, k, d) in enumerate(EP): g += [f"[{i}:v]trim=0:{e},setpts=PTS-STARTPTS,fps=30,settb=1/30,format=yuv420p[v{i}]", f"[{i}:a]atrim=0:{e},asetpts=PTS-STARTPTS[a{i}]"]
