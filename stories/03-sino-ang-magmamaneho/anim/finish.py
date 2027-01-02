@@ -1,4 +1,4 @@
-"""The "Animadong Pinoy Tales" sign inside the four new Episode 3 pictures -> frames/final/."""
+"""The "Luhang Guhit" sign inside the four new Episode 3 pictures -> frames/final/."""
 import os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{H}/../../01-hindi-ka-pa-rito-bababa/tools")
 from finish_frames import paint, GOLD, K
