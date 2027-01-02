@@ -1,4 +1,4 @@
-"""Small paint fixes plus the "Animadong Pinoy Tales" sign -> frames/final/. Coordinates are on a 720 px wide preview."""
+"""Small paint fixes plus the "Luhang Guhit" sign -> frames/final/. Coordinates are on a 720 px wide preview."""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from karatula import paint

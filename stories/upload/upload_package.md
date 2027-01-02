@@ -2,6 +2,8 @@
 
 Kopyahin lang ang nasa loob ng bawat kahon.
 
+**Huwag munang i-post ang TRAILER at ang Episode 3, 4 at 5:** lumang pangalan pa ang karatula sa loob ng mga video na iyon.
+
 ## TRAILER (i-post bago ang Episode 1)
 **Video:** `trailer/out/trailer_season1_v1.mp4`
 
@@ -16,7 +18,7 @@ Isang jeep. Isang lumang barya. At isang drayber na sampung taon nang patay. �
 Hindi Ka Pa Rito Bababa · Season 1 · 5 episodes
 Ginawa sa tulong ng AI. Kathang-isip lamang.
 
-#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #Trailer
+#LuhangGuhit #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #Trailer
 ```
 **Pinned comment**
 ```
@@ -37,7 +39,7 @@ Nakasakay siya sa jeep ng tatay niya. Sampung taon na itong patay. 🚌🌧️
 Hindi Ka Pa Rito Bababa · Episode 1
 Ginawa sa tulong ng AI. Kathang-isip lamang.
 
-#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #Jeepney
+#LuhangGuhit #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #Jeepney
 ```
 **Pinned comment**
 ```
@@ -58,7 +60,7 @@ Nakauwi si Mia. Pero nawala ang barya sa palad niya, at ayaw magising ni Nanay. 
 Hindi Ka Pa Rito Bababa · Episode 2: Sino ang Nagbayad?
 Ginawa sa tulong ng AI. Kathang-isip lamang.
 
-#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #PamilyangPilipino
+#LuhangGuhit #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #PamilyangPilipino
 ```
 **Pinned comment**
 ```
@@ -79,7 +81,7 @@ Umaandar ang jeep, pero walang nagmamaneho. At si Nanay ang tinatawag nito. 🚌
 Hindi Ka Pa Rito Bababa · Episode 3: Sino ang Magmamaneho?
 Ginawa sa tulong ng AI. Kathang-isip lamang.
 
-#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #ParaKayNanay
+#LuhangGuhit #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #ParaKayNanay
 ```
 **Pinned comment**
 ```
@@ -100,7 +102,7 @@ Isa lang ang helmet nila noong gabing 'yon. At ibinigay niya ito. 🏍️🌧️
 Hindi Ka Pa Rito Bababa · Episode 4: Sino ang Kasama Ko?
 Ginawa sa tulong ng AI. Kathang-isip lamang.
 
-#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #MagHelmetPalagi
+#LuhangGuhit #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #MagHelmetPalagi
 ```
 **Pinned comment**
 ```
@@ -121,7 +123,7 @@ Sampung taon itinago ni Tatay ang baryang ito. Ngayon alam na ni Mia kung para k
 Hindi Ka Pa Rito Bababa · Episode 5: Ang Unang Pasahero (Wakas ng Season 1)
 Ginawa sa tulong ng AI. Kathang-isip lamang.
 
-#AnimadongPinoyTales #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #ParaKayTatay
+#LuhangGuhit #HindiKaPaRitoBababa #PinoyAnimation #KwentongPinoy #ParaKayTatay
 ```
 **Pinned comment**
 ```

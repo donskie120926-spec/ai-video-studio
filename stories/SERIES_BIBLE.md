@@ -1,6 +1,6 @@
 # Series bible: Hindi Ka Pa Rito Bababa
 
-ANIMADONG PINOY TALES · 9:16 · 60 s bawat episode · Tagalog · Cinematic Storybook Anime
+LUHANG GUHIT · 9:16 · 60 s bawat episode · Tagalog · Cinematic Storybook Anime
 
 **Purpose sentence:** Gusto kong maramdaman nila na ang pagmamahal ng magulang ay hindi naniningil.
 
@@ -36,7 +36,7 @@ ANIMADONG PINOY TALES · 9:16 · 60 s bawat episode · Tagalog · Cinematic Stor
 6. Hindi kailanman saktan ni Mia ang sarili para makasakay. Nakikita niya ang jeep dahil may utang pa siyang pamasahe.
 
 ## Laging nasa episode
-- Karatulang **Animadong Pinoy Tales** sa loob ng bawat eksena.
+- Karatulang **Luhang Guhit** sa loob ng bawat eksena.
 - Hook sa unang 3 segundo, walang pambungad.
 - Hook, Escalate, Reveal, Cliffhanger. Sinasagot ng susunod na episode ang tanong ng nauna.
 - Nakaharap sa kalsada si Tatay. Kapag lumingon siya, mahalaga ang sandaling iyon.

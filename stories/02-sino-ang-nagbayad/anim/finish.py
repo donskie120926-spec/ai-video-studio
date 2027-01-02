@@ -1,4 +1,4 @@
-"""Paint fixes + the "Animadong Pinoy Tales" sign for the five new Episode 2 pictures -> frames/final/."""
+"""Paint fixes + the "Luhang Guhit" sign for the five new Episode 2 pictures -> frames/final/."""
 import os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{H}/../../01-hindi-ka-pa-rito-bababa/tools")
 from finish_frames import paint, mask, arr, img, GOLD, K

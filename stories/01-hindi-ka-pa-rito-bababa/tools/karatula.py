@@ -1,9 +1,9 @@
-"""Paint the "Animadong Pinoy Tales" signboard into a scene.
+"""Paint the "Luhang Guhit" signboard into a scene.
 paint(img, quad, mode, light) : quad = TL,TR,BR,BL in image pixels.
 mode "board" = painted jeepney board; "ink" = letters only, onto a blank surface."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np, sys
-TEXT = "Animadong Pinoy Tales"
+TEXT = "Luhang Guhit"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 
 def texture(w, h, mode, ink=(60, 34, 24)):
@@ -12,7 +12,7 @@ def texture(w, h, mode, ink=(60, 34, 24)):
         d.rounded_rectangle((0, 0, w-1, h-1), h*0.10, fill=(38, 20, 18, 255))
         d.rounded_rectangle((h*.04, h*.04, w-h*.04, h-h*.04), h*0.08, fill=(142, 34, 30, 255))
         d.rounded_rectangle((h*.11, h*.11, w-h*.11, h-h*.11), h*0.06, outline=(232, 184, 74, 255), width=max(2, int(h*.028)))
-    lines = [TEXT] if w/h > 3.4 else ["Animadong", "Pinoy Tales"]
+    lines = [TEXT] if w/h > 3.4 else ["Luhang", "Guhit"]
     size = h
     while True:
         f = ImageFont.truetype(FONT, size)
