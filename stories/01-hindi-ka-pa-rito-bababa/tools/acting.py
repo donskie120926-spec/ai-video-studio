@@ -3,10 +3,11 @@ the background behind it stays still. Irises look around inside the painted eye.
 import cv2, numpy as np
 F32 = np.float32; K = 1536/720; sm = lambda a, b, q: (lambda r: r*r*(3-2*r))(np.clip((q-a)/(b-a), 0, 1))
 class Part:
-    def __init__(s, im, area, sure, pivot, ramps, face=None, brows=(), front=(), hold=(), stray=(), flat=1., skip=()):
+    def __init__(s, im, area, sure, pivot, ramps, face=None, brows=(), front=(), hold=(), stray=(), flat=1., skip=(), back=()):
         """area = polygon around everything that moves; sure = polygons certainly part of it; pivot = joint; ramps = [((x, y), (x, y))]: moves fully at the first point, not at all at the second;
         face = (x, y, rx, ry) for turning the features; brows = [(x, y, rx, ry)]; front = polygons that stay in front; hold = polygons certainly not part of it; stray = polygons where loose hairs outside the cut-out are taken off;
-        flat < 1 = what is behind runs sideways (a rail, a bench); skip = polygons whose colours must not be used behind it"""
+        flat < 1 = what is behind runs sideways (a rail, a bench); skip = polygons whose colours must not be used behind it;
+        back = [(polygon, (x, y) where its colour is, (x, y) where the colour of its outline is or None)]: things that go on behind the cut-out"""
         H, W = im.shape[:2]; lo, hi = np.min(area, 0)-34, np.max(area, 0)+34; s.fl = flat; s.b = x0, y0, x1, y1 = [int(v) for v in (max(0, lo[0]*K), max(0, lo[1]*K), min(W, hi[0]*K), min(H, hi[1]*K))]
         p = np.clip(im[y0:y1, x0:x1], 0, 255).astype(np.uint8); h, w = p.shape[:2]; hs = cv2.resize(p, (w//2, h//2), interpolation=cv2.INTER_AREA); fill = lambda m, q, v: cv2.fillPoly(m, [np.round((np.array(q)*K-[x0, y0])/2).astype(np.int32)], v)
         g = np.full(hs.shape[:2], cv2.GC_BGD, np.uint8); fill(g, area, cv2.GC_PR_FGD)
@@ -27,6 +28,13 @@ class Part:
         for (ax, ay), (bx, by) in ramps: d = np.array([bx-ax, by-ay], float); L = (d**2).sum(); wt = wt*(1-sm(0, 1, ((X-ax)*d[0]+(Y-ay)*d[1])/L))
         s.w = wt.astype(F32); s.mix = np.clip(s.w/.06, 0, 1)[..., None]; s.face, s.br = face, brows; s.k = 4; s.know = cv2.resize((cv2.dilate(np.maximum(m, st), np.ones((5, 5))) == 0).astype(F32), (w//4, h//4), interpolation=cv2.INTER_AREA); s.know[s.know < .98] = 0
         for q in skip: cv2.fillPoly(s.know, [np.round((np.array(q)*K-[x0, y0])/4).astype(np.int32)], 0)
+        s.bk = [np.zeros((h, w, 3), F32), np.zeros((h, w, 1), F32)]
+        for q, c, e in back:
+            c, e = [None if z is None else np.median(im[int(z[1]*K)-2:int(z[1]*K)+3, int(z[0]*K)-2:int(z[0]*K)+3].reshape(-1, 3), 0).astype(F32) for z in (c, e)]; v = np.round((np.array(q)*K-[x0, y0])*8).astype(np.int32)
+            for col, line in ((c, 0), (e, 1)):
+                if col is None: continue
+                t = np.zeros((h, w), np.uint8); cv2.polylines(t, [v], True, 255, 4, cv2.LINE_AA, 3) if line else cv2.fillPoly(t, [v], 255, cv2.LINE_AA, 3); t = cv2.GaussianBlur(t.astype(F32)/255, (0, 0), .9)[..., None]; s.bk = [s.bk[0]*(1-t)+col*t, s.bk[1]*(1-t)+t]
+        s.bk = s.bk if len(back) else None
     def behind(s, p):                          # what is behind the edge of the cut-out, from this very frame
         h, w = p.shape[:2]; f = cv2.resize(p, (w//4, h//4), interpolation=cv2.INTER_AREA); num, den = 0, 0
         for r in (2, 5, 12, 40): q = 10.**-(3*np.log2(r)); num = num+cv2.GaussianBlur(f*s.know[..., None], (0, 0), r, sigmaY=r*s.fl)*q; den = den+cv2.GaussianBlur(s.know, (0, 0), r, sigmaY=r*s.fl)*q
@@ -47,7 +55,7 @@ class Part:
         for j, (bx, by, rx, ry, side) in enumerate(s.br):                     # side: +1 when the inner end is to the right
             u, v = (qx-bx)/rx, (qy-by)/ry; e = np.exp(-(u*u+v*v)**1.5); m = .16*ry; uy = uy+e*m*np.tanh((g(now, "brow")*(.45+.55*np.tanh(u*side*1.6))-g(now, "frown"))/m)
         A = lambda v, o: ((v)*K-o-.0).astype(F32); C = cv2.remap(p, A(ux, x0), A(uy, y0), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); al = cv2.remap(s.a, A(qx, x0), A(qy, y0), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[..., None]
-        o = p*(1-s.big)+s.behind(p)*s.big; o = o*(1-al)+C*al; o = p*(1-s.mix)+o*s.mix; im[y0:y1, x0:x1] = o*(1-s.fr)+p*s.fr; return im
+        u = s.behind(p); u = u if s.bk is None else u*(1-s.bk[1])+s.bk[0]; o = p*(1-s.big)+u*s.big; o = o*(1-al)+C*al; o = p*(1-s.mix)+o*s.mix; im[y0:y1, x0:x1] = o*(1-s.fr)+p*s.fr; return im
 class Gaze:
     def __init__(s, im, opening, iris):       # opening = the eye between the lash lines; iris = (x, y, rx, ry)
         lo, hi = np.min(opening, 0)-6, np.max(opening, 0)+6; s.b = x0, y0, x1, y1 = [int(v*K) for v in (*lo, *hi)]; p = im[y0:y1, x0:x1].astype(F32); Y, X = np.mgrid[y0:y1, x0:x1].astype(F32)/K; m = np.zeros(X.shape, np.uint8); cv2.fillPoly(m, [np.round((np.array(opening)*K-[x0, y0])*8).astype(np.int32)], 255, cv2.LINE_AA, 3); s.o = cv2.GaussianBlur(m.astype(F32)/255, (0, 0), .8)[..., None]
