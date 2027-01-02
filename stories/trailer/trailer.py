@@ -6,7 +6,7 @@ SEG = [("1", 0, 2.75, 1), ("1", 2.72, .4, 1), ("1b", 12.6, 1.6, 1), ("1b", 16.4,
        ("3", 7.6, .5, 1), ("4", 20.1, .5, 1), ("2", 40.6, .5, 1), ("5", 29.4, .5, 1), (None, 0, .35, 1), ("1b", 45.5, 3.5, 1), ("4", 6.35, 3.8, .355)]
 N = [round(s[2]*30) for s in SEG]; AT = np.concatenate([[0], np.cumsum(N)])/30; D = float(AT[-1])
 DIRS = {"1": "episode1", "1b": "story", "2": "episode2", "3": "episode3", "4": "episode4", "5": "episode5"}
-LABEL = [(432, 822), (512, 802), (516, 818), (436, 838)]
+OUT = f"{H}/out/trailer_season1_v1.mp4"; LABEL = [(432, 822), (512, 802), (516, 818), (436, 838)]
 def load(m): sys.path.insert(0, os.path.dirname(glob.glob(f"{H}/../0*/anim/{m}.py")[0])); return importlib.import_module(m)
 def seg(ep):
     os.environ["OUT"] = f"{TMP}/w{ep}"; m = load(DIRS[ep]); st = sys.modules["story"]; caps = pickle.loads(pickle.dumps(st.CAPS)); keys = set(st.KEY); v = st.track(); same = lambda im, t: im
@@ -51,7 +51,7 @@ def final(stills=()):
         u = t-AT[15]
         if u > .5:
             o = im.copy(); q = ImageDraw.Draw(o)
-            for l, y, n, c in (("ANIMADONG PINOY TALES", 215, 50, (255, 226, 140)), ("HINDI KA PA RITO", 330, 104, "white"), ("BABABA", 480, 200, Y), ("Season 1 · 5 Episodes", 640, 62, "white")): q.text((540, y), l, font=ImageFont.truetype(INT, n), anchor="mm", fill=c, stroke_width=9, stroke_fill=INK)
+            for l, y, n, c in (("LUHANG GUHIT", 215, 50, (255, 226, 140)), ("HINDI KA PA RITO", 330, 104, "white"), ("BABABA", 480, 200, Y), ("Season 1 · 5 Episodes", 640, 62, "white")): q.text((540, y), l, font=ImageFont.truetype(INT, n), anchor="mm", fill=c, stroke_width=9, stroke_fill=INK)
             im = Image.blend(im, o, float(sm(.5, 1., u)))
         if u > 1.7:
             o = im.copy(); q = ImageDraw.Draw(o); f = ImageFont.truetype(INT, 58); l = "PANOORIN ANG EPISODE 1"; w = q.textlength(l, font=f); q.rounded_rectangle((540-w/2-40, 1440, 540+w/2+40, 1550), 22, fill=(178, 34, 30), outline=(240, 196, 92), width=5); q.text((540, 1495), l, font=f, anchor="mm", fill=(255, 226, 140)); im = Image.blend(im, o, float(sm(1.7, 2.1, u)))
@@ -72,7 +72,7 @@ def final(stills=()):
             if i in want: cap(Image.fromarray(b), i/30).resize((360, 640)).save(f"{TMP}/still_{i:04d}.jpg")
         return
     sound({k: d[0] for k, d in data.items()})
-    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-i", f"{TMP}/a.wav", "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{H}/out/trailer_season1_v1.mp4"], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-i", f"{TMP}/a.wav", "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     for i, b in frames(): p.stdin.write(np.asarray(cap(Image.fromarray(b), i/30)).tobytes())
     p.stdin.close(); assert p.wait() == 0
 def sound(vo):
