@@ -2,10 +2,10 @@
 
 Kopyahin lang ang nasa loob ng bawat kahon.
 
-**Huwag munang i-post ang TRAILER** (lumang pangalan pa ang nasa loob ng video) **at ang Episode 3** (hinihintay pa ang bagong pag-arte).
+**Handa nang i-post ang lahat.** Ang mga file na nakasulat dito ang pinakabago; huwag gamitin ang mas lumang numero.
 
 ## TRAILER (i-post bago ang Episode 1)
-**Video:** `trailer/out/trailer_season1_v1.mp4`
+**Video:** `trailer/out/trailer_season1_v2.mp4`
 
 **Title (YouTube Shorts)**
 ```
