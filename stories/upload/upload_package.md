@@ -2,7 +2,7 @@
 
 Kopyahin lang ang nasa loob ng bawat kahon.
 
-**Huwag munang i-post ang TRAILER at ang Episode 3, 4 at 5:** lumang pangalan pa ang karatula sa loob ng mga video na iyon.
+**Huwag munang i-post ang TRAILER** (lumang pangalan pa ang nasa loob ng video) **at ang Episode 3** (hinihintay pa ang bagong pag-arte).
 
 ## TRAILER (i-post bago ang Episode 1)
 **Video:** `trailer/out/trailer_season1_v1.mp4`
@@ -68,7 +68,7 @@ Kung ikaw si Mia, uupo ka ba sa puwesto ng drayber? 🚌 Sagot sa Episode 3.
 ```
 
 ## EPISODE 3
-**Video:** `03-sino-ang-magmamaneho/out/episode3_v5.mp4` · **Cover:** `upload/ep3_thumbnail.jpg`
+**Video:** `03-sino-ang-magmamaneho/out/episode3_v6.mp4` · **Cover:** `upload/ep3_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
@@ -89,7 +89,7 @@ Sino ang binatang may helmet? 👀 Balikan ang Episode 1, may bakas siya roon.
 ```
 
 ## EPISODE 4
-**Video:** `04-sino-ang-kasama-ko/out/episode4_v3.mp4` · **Cover:** `upload/ep4_thumbnail.jpg`
+**Video:** `04-sino-ang-kasama-ko/out/episode4_v4.mp4` · **Cover:** `upload/ep4_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
@@ -110,7 +110,7 @@ Pasasakayin mo ba ang bata, o ililigtas mo si Elias? 💔 Sagot sa Episode 5.
 ```
 
 ## EPISODE 5 (wakas ng Season 1)
-**Video:** `05-ang-unang-pasahero/out/episode5_v4.mp4` · **Cover:** `upload/ep5_thumbnail.jpg`
+**Video:** `05-ang-unang-pasahero/out/episode5_v5.mp4` · **Cover:** `upload/ep5_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
