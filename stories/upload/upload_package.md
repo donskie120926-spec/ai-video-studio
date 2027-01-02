@@ -135,3 +135,19 @@ May naiwang barya sa waiting shed. Kanino kaya 'yon? 👀 I-comment ang hula mo 
 2. **TikTok:** buksan ang AI-generated content label. **YouTube:** may tanong tungkol sa altered content; hindi kasama sa kailangang i-disclose ang halatang animation. **Facebook at Instagram:** gamitin ang AI label kung lumabas ang opsyon.
 3. Ilagay ang lahat ng episode sa iisang playlist: "Hindi Ka Pa Rito Bababa".
 4. Isang episode bawat araw, sunod-sunod. Ilagay sa comment ng nauna na lumabas na ang kasunod.
+
+---
+
+## Buong Season 1 (4:51) — i-post kapag nailabas na ang limang episode
+
+**Video:** `buong_season1_v1.mp4` (ipinadala sa chat; masyadong malaki para sa repo, pero magagawa ulit: `python3 stories/buong-season/build.py 23`)
+
+**Title:** Hindi Ka Pa Rito Bababa | Buong Season 1
+
+**Caption:**
+
+Sampung taon nang patay ang tatay ni Mia. Pero siya ang drayber ng jeep na nasakyan niya ngayong gabi.
+
+Buong kuwento, walang putol. Panoorin hanggang dulo, at sabihin sa comments: kanino kaya ang baryang naiwan?
+
+#LuhangGuhit #HindiKaPaRitoBababa #PinoyAnimation #AIDrama #KuwentongPinoy
