@@ -1,5 +1,5 @@
 """c1b as the inside of a real jeep: the wall with the round window behind Mia, the bus seat with the steel tube and the old woman on it are taken out;
-the back stays open to the rain, with the long side bench of c2b, and the front bench gets a padded top in place of the steel bar.
+the back stays open to the rain, with the long side bench of c2b.
 Run once after finish_frames.py / karatula.py:  python3 real_jeep.py IN.png C2B.png OUT.png"""
 import sys, cv2, numpy as np
 K = 1536/720; F = np.float32; im = cv2.imread(sys.argv[1]); H, W = im.shape[:2]; o = im.astype(F); src = o.copy(); u = lambda v: int(round(v*K)); Y, X = np.mgrid[0:H, 0:W].astype(F)/K
@@ -34,7 +34,4 @@ line(o, [(150, 492), (142, 499.3)]+COAT[:3], (22, 44, 78), 1.5); line(o, COAT[2:
 # the plastic of the side window is let down (anim/plastic.py draws it): the roll and its straps go, the view goes on up to the rail
 q = poly([(274, 272), (284, 262), (300, 255), (340, 237), (393, 208), (393, 250), (345, 275), (312, 291), (283, 299), (276, 299)]); q2 = poly([(421, 196), (470, 168), (540, 137), (600, 109), (636, 96), (680, 98), (720, 104), (720, 166), (690, 166), (655, 169), (630, 170), (575, 194), (553, 195), (500, 219), (460, 230), (421, 244)])
 k = ((poly([(284, 304), (345, 281), (393, 256), (393, 300), (284, 340)], .5)+poly([(421, 252), (500, 226), (560, 202), (640, 176), (720, 173), (720, 200), (560, 290), (421, 320)], .5))[..., 0] > .98).astype(F); q = np.maximum(q, q2); o = o*(1-q)+(grow(med, k)*.96+n[..., None]*.5)*q
-# the padded red top of the front bench
-L = (o*np.array([.114, .587, .299], F)).sum(2, keepdims=True); red = np.array([.27, .24, .62], F)*(L*.80+10)
-p = np.maximum(poly([(0, 637), (20, 625), (40, 617.6), (55, 616), (80, 614.5), (110, 613), (107, 626), (104, 642), (60, 645), (0, 656)]), poly([(200, 608.5), (316, 606), (314, 622), (312, 630), (200, 633)])); red = cv2.GaussianBlur(red, (0, 0), 1.2)*.6+red*.4
-o = o*(1-p)+red*p; cv2.imwrite(sys.argv[3], np.clip(o, 0, 255).astype(np.uint8))
+cv2.imwrite(sys.argv[3], np.clip(o, 0, 255).astype(np.uint8))

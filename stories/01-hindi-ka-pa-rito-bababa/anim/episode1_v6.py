@@ -4,8 +4,6 @@ import sys; CMD, sys.argv[1:] = sys.argv[1:], ["none"]
 import os, subprocess, cv2, numpy as np
 import episode1_v3 as e1, story as st, perform1, perform as p4
 from engine import Scene, K
-from plastic import Sheet
-PLASTIC = dict(c1b=lambda s: [Sheet(s, [(274, 270), (300, 254), (340, 236), (393, 207), (421, 195), (470, 167), (540, 136), (600, 108), (636, 95), (680, 97), (720, 103)], [(274, 445), (720, 520)], 13)])
 F32 = np.float32; OFF = e1.OFF; T = os.environ.get("OUT1", "/tmp/claude-0/s/336841729364/scratchpad/ep1"); os.makedirs(T, exist_ok=True)
 LOUD = {p: st.openness(p) for p in ("mia", "tatay", "lola")}; base = e1._frame; paint = Scene.paintlid
 _init = Scene.__init__
@@ -24,9 +22,7 @@ def lid(s, im, e, b):                      # an eye cut by the edge of the pictu
 def frame(s, t, cam, body=(), blink=(), mouth=1., **k):
     n, i, post = s.name, e1.CUR[0], k.pop("post", None); s.mouth = None; look, act = p4.act(s, t, i, LOUD)
     if n in perform1.SIDE and not hasattr(s, "sd"): w, f = perform1.SIDE[n]; s.sd = (w, f())
-    if not hasattr(s, 'sheets'): s.sheets = PLASTIC[n](s) if n in PLASTIC else []
     def p(im, t):
-        for q in s.sheets: im = q(im, t)
         im = look(im)
         for e, b in zip(s.eyes, blink):
             if b > .03: lid(s, im, e, float(b))

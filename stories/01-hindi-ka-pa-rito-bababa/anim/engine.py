@@ -21,6 +21,10 @@ def poly(shape, pts, blur=0):
     m = np.zeros(shape, np.uint8); cv2.fillPoly(m, [np.round(np.array(pts)*K).astype(np.int32)], 255, cv2.LINE_AA)
     return (cv2.GaussianBlur(m, (0, 0), blur) if blur else m).astype(F32)/255
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
+from plastic import Sheet
+from curtains import ROLLS, SHEETS
+
 class Scene:
     def __init__(s, name, windows=(), solid=(), occ=(), vp=(360, 400), flow=1, speed=.8, blue=14, blobs=(), hand=None, hide=(), eyes=(), mouth=None, lamp=None, rain=1., signs=(), mode="flow", med=15):
         im = cv2.imread(next(p for p in (f"{d}/{name}.png" for d in FINALS) if os.path.exists(p)))
@@ -29,6 +33,8 @@ class Scene:
         s.vp = np.array(vp)*K; s.flow = flow; s.speed = speed; s.eyes = eyes; s.mouth = mouth; s.lamp = lamp; s.rain = rain
         g = np.zeros(sh, F32)
         for w in windows: g = np.maximum(g, poly(sh, w))
+        if len(windows) and mode != "still":
+            for w in ROLLS.get(name, ()): g = np.maximum(g, poly(sh, w["p"]))      # the view where the rolled plastic used to be
         for w in solid: g *= 1-poly(sh, w)
         d = im[..., 0].astype(int)-im[..., 2]; non = (d < blue).astype(np.uint8); non = cv2.morphologyEx(non, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
         o = np.zeros(sh, np.uint8)
@@ -56,7 +62,7 @@ class Scene:
         if hand is not None:
             hm = cv2.resize(poly(sh, hand), (s.W//4, s.H//4), interpolation=cv2.INTER_AREA); s.wts.append(np.clip(cv2.GaussianBlur(cv2.dilate(hm, np.ones((15, 15))), (0, 0), 22)*1.25, 0, 1))
         r = np.random.default_rng(5); n = 260; s.rp = r.uniform(0, 1, (n, 5))
-        s.dr = r.uniform(0, 1, (26, 4))
+        s.dr = r.uniform(0, 1, (26, 4)); s.sheets = [Sheet(s, *q, seed=i+1) for i, q in enumerate(SHEETS.get(name, ()))]
     def view(s, t):
         if s.mode in ("still", "crawl"): return s.plate
         if s.mode == "pan":      # t runs 0..1 along s.path: (dx, dy, zoom) of the view
@@ -85,6 +91,7 @@ class Scene:
         if s.paint:
             for e, b in zip(s.eyes, blink):
                 if b > .03: s.paintlid(src, e, float(b))
+        for q in s.sheets: src = q(src, t)       # the clear plastic, let down against the rain
         if post: src = post(src, t)
         cx, cy, w, rot = cam; cx += shake*.9*wob(t, 1, 1.1); cy += shake*(1.3*wob(t, 2, 1.3)+.35*np.sin(t*47)*max(0, wob(t, 3, .8))); rot += .16*shake*wob(t, 4, .8)
         z = w*K/OW; c, q = np.cos(np.radians(rot))*z, np.sin(np.radians(rot))*z

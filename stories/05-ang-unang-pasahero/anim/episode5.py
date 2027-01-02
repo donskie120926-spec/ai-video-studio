@@ -138,7 +138,7 @@ def shot(t, i):
             return glow(im, 330, 400, 200, (255, 222, 160), .10)
         f = morn(s.frame(t, C((362, 640, 640, 0), (350, 640, 700, 0)), shake=.3, post=post)); f = motes(f, t, 30, (255, 236, 186), .5, 26); f = white(f, .9*(1-sm(55.1, 55.6, t)), CW)
     if n == "last":
-        s = scene("c3a"); s.rain = 0; clean(s); warm = .1; g = .25+1.0*np.exp(-((t-58.05)/.22)**2)+.8*np.exp(-((t-59.35)/.25)**2)
+        s = scene("c3a"); s.rain = 0; s.sheets = []; clean(s); warm = .1; g = .25+1.0*np.exp(-((t-58.05)/.22)**2)+.8*np.exp(-((t-59.35)/.25)**2)
         f = s.frame(t, C((545, 536, 330, 0), (532, 548, 290, 0)), shake=.25, tv=.5, tr=57., mouth=1., post=lambda im, t: leftcoin(im, COIN[0], COIN[1], COIN[2], g)); f = morn(f, .94, .72, .55); f = motes(f, t, 26, (255, 236, 186), .5, 22); f = f*F32(sm(57.2, 57.55, t))*F32(1-.12*sm(58.2, 58.6, t))
     return card(caption(Image.fromarray(grade(f, i, warm)[..., ::-1]), t), t)
 def clean(s):                         # the painted rain is wiped from the last picture
