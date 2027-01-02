@@ -18,6 +18,7 @@ class Side:
         if g > 0:
             A = lambda d: np.clip(d*K+.5, 0, 1); q = np.clip((Y-ed)/np.maximum(G, .1), 0, 1); fr = s.fx-1.1*np.sin(np.pi*q)*min(1, g/3); a = A(Y-ed)*A(ed+G-Y)*A(fr-X); t = S(.42, .62, q)*np.clip((s.fx-5-X)/3, 0, 1)*min(1, g/3); col = s.d*(1-t[..., None])+s.t*t[..., None]; a = a[..., None].astype(F32); o = o*(1-a)+col.astype(F32)*a
         im[y0:y1, x0:x1] = o; return full
-NANAY_D3 = lambda: Side([(275, 519.6), (281, 522.2), (288, 524.6), (295, 526.4), (300, 526.8), (303.5, 525.4), (306, 524.5)], 304.5, 572)                  # the two of them on the bench
-MIA_D3 = lambda: Side([(426.5, 531.5), (418, 529.8), (410, 529.2), (405, 529.2), (402, 529.6), (399, 530)], 402.5, 545, 3.6, 2.6, .22, (58, 24, 26), soft=15, left=True)
+def hug(): import hug as h; return h
+NANAY_D3 = lambda: hug().N.side([(275, 519.6), (281, 522.2), (288, 524.6), (295, 526.4), (300, 526.8), (303.5, 525.4), (306, 524.5)], 304.5, 572)                  # the two of them on the bench
+MIA_D3 = lambda: hug().M.side([(426.5, 531.5), (418, 529.8), (410, 529.2), (405, 529.2), (402, 529.6), (399, 530)], 402.5, 545, 3.6, 2.6, .22, (58, 24, 26), soft=15, left=True)
 ELIAS_F2 = lambda: Side([(172, 487), (178, 494.5), (185, 500), (191, 503.2), (194, 502.6), (197, 500.5)], 196.5, 530, 2.6, 5., .24, (52, 24, 24), soft=34, back=10)          # the memory with the helmet

@@ -1,6 +1,6 @@
 """Episode 4: what each character does while speaking and listening (times are film seconds)."""
 import numpy as np
-from acting import Part, Gaze, play
+from behind import clean; from acting import Part, Gaze, play
 from engine import wob
 D = dict
 def parts(s, n):
@@ -46,10 +46,6 @@ def show(n, t):
             if j not in C: C[j] = {w: play(q, a, b) for w, q in d.items()}
             return C[j]
     return {}
-def tidy(s, p, xa, xb, ya, yb):                                 # loose strands outside the cut-out: the clean column beside them is carried over
-    K = 1536/720; x0, y0, x1, y1 = p.b; xa, xb, ya, yb = [int(v*K) for v in (xa, xb, ya, yb)]; m = (p.a[ya-y0:yb-y0, xa-x0:xb-x0] < .02).astype(np.float32); import cv2
-    m = cv2.erode(m, np.ones((5, 5))); m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]; m[:, -6:] = np.minimum(m[:, -6:], np.linspace(1, 0, 6)[None, :, None])
-    for q in (s.im, s.glass): c = q[ya:yb, xb:xb+3].mean(1, keepdims=True); q[ya:yb, xa:xb] = q[ya:yb, xa:xb]*(1-m)+c*m
 def act(s, t, i, loud):
     n = getattr(s, "name", 0); d = show(n, t)
     if not d: return (lambda im: im), (lambda im: im)
@@ -57,7 +53,8 @@ def act(s, t, i, loud):
     if s.gz is None: g_ = EYES(s, n); s.gz = g_ if isinstance(g_, dict) else {WHO.get(n): g_}
     if s.parts is None:
         s.parts = PARTS(s, n)
-        if n == "f1": tidy(s, s.parts["mia"], 282, 316, 428, 600)
+        if n in ("e1", "f1", "g1"):
+            for p in s.parts.values(): clean(s, p)
     def look(im):
         for who, zs in s.gz.items():
             g = d[who](t) if who in d else {}

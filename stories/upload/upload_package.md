@@ -5,7 +5,7 @@ Kopyahin lang ang nasa loob ng bawat kahon.
 **Handa nang i-post ang lahat.** Ang mga file na nakasulat dito ang pinakabago; huwag gamitin ang mas lumang numero.
 
 ## TRAILER (i-post bago ang Episode 1)
-**Video:** `trailer/out/trailer_season1_v3.mp4`
+**Video:** `trailer/out/trailer_season1_v4.mp4`
 
 **Title (YouTube Shorts)**
 ```
@@ -26,7 +26,7 @@ Kung sumakay ka ng jeep at ang tatay mo ang drayber, bababa ka pa ba? 💔 Episo
 ```
 
 ## EPISODE 1
-**Video:** `01-hindi-ka-pa-rito-bababa/out/episode1_v9.mp4` · **Cover:** `upload/ep1_thumbnail.jpg`
+**Video:** `01-hindi-ka-pa-rito-bababa/out/episode1_v10.mp4` · **Cover:** `upload/ep1_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
@@ -47,7 +47,7 @@ Kaninong kamay ang nag-abot ng barya? 👀 Hulaan mo bago lumabas ang Episode 2.
 ```
 
 ## EPISODE 2
-**Video:** `02-sino-ang-nagbayad/out/episode2_v9.mp4` · **Cover:** `upload/ep2_thumbnail.jpg`
+**Video:** `02-sino-ang-nagbayad/out/episode2_v10.mp4` · **Cover:** `upload/ep2_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
@@ -68,7 +68,7 @@ Kung ikaw si Mia, uupo ka ba sa puwesto ng drayber? 🚌 Sagot sa Episode 3.
 ```
 
 ## EPISODE 3
-**Video:** `03-sino-ang-magmamaneho/out/episode3_v8.mp4` · **Cover:** `upload/ep3_thumbnail.jpg`
+**Video:** `03-sino-ang-magmamaneho/out/episode3_v9.mp4` · **Cover:** `upload/ep3_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
@@ -89,7 +89,7 @@ Sino ang binatang may helmet? 👀 Balikan ang Episode 1, may bakas siya roon.
 ```
 
 ## EPISODE 4
-**Video:** `04-sino-ang-kasama-ko/out/episode4_v5.mp4` · **Cover:** `upload/ep4_thumbnail.jpg`
+**Video:** `04-sino-ang-kasama-ko/out/episode4_v6.mp4` · **Cover:** `upload/ep4_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
@@ -110,7 +110,7 @@ Pasasakayin mo ba ang bata, o ililigtas mo si Elias? 💔 Sagot sa Episode 5.
 ```
 
 ## EPISODE 5 (wakas ng Season 1)
-**Video:** `05-ang-unang-pasahero/out/episode5_v6.mp4` · **Cover:** `upload/ep5_thumbnail.jpg`
+**Video:** `05-ang-unang-pasahero/out/episode5_v7.mp4` · **Cover:** `upload/ep5_thumbnail.jpg`
 
 **Title (YouTube Shorts)**
 ```
@@ -140,7 +140,7 @@ May naiwang barya sa waiting shed. Kanino kaya 'yon? 👀 I-comment ang hula mo 
 
 ## Buong Season 1 (4:51) — i-post kapag nailabas na ang limang episode
 
-**Video:** `buong_season1_v1.mp4` (ipinadala sa chat; masyadong malaki para sa repo, pero magagawa ulit: `python3 stories/buong-season/build.py 23`)
+**Video:** `buong_season1_v2.mp4` (ipinadala sa chat; masyadong malaki para sa repo, pero magagawa ulit: `python3 stories/buong-season/build.py 23`)
 
 **Title:** Hindi Ka Pa Rito Bababa | Buong Season 1
 

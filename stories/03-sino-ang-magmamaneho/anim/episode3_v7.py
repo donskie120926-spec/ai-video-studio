@@ -14,7 +14,6 @@ def lid(s, im, q, b):                      # an eye cut by the edge of the pictu
 def frame(s, t, cam, body=(), blink=(), mouth=1., **k):
     i = talk.CUR[0]; s.name = {"A": "c1a"}.get(s.name, s.name); n = s.name; s.side, s.brows, s.mouth = [], None, None; post = k.pop("post", None)
     if hasattr(s, "run"): s.src0 = s.run.src
-    if n == "d3" and not hasattr(s, "hood"): s.hood = 1; s.glass = s.glass*(1-poly(s.im.shape[:2], [(560, 560), (600, 546), (640, 544), (682, 572), (694, 586), (694, 660), (560, 660)], 1.2))[..., None]      # no rain on her hood
     if n == "e3" and not hasattr(s, "two"): s.two = 1; s.rig.extend([(p3.NAN_E3(), "nanay"), (p3.MIA_E3(), "mia")]); s.lids = [(0, p3.LID_E3(s))]+list(s.lids)
     look, act = p4.act(s, t, i, talk.LOUD)
     if n in SIDE and not hasattr(s, "sd"): w, f = SIDE[n]; s.sd = (w, f())

@@ -1,6 +1,6 @@
 import cv2,numpy as np
 R='/home/user/ai-video-studio/stories/'; H,W=2720,1536; S=3.072
-e=cv2.imread('e1_f.png'); yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+e=cv2.imread('e1_plate_src.png'); yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 pl=lambda q:cv2.fillPoly(np.zeros((H,W),np.uint8),[np.int32(np.array(q)*S)],1)
 K=lambda r:cv2.getStructuringElement(2,(2*r+1,2*r+1))
 def cut(im,polys,box=(200,425)):
@@ -31,9 +31,11 @@ fE=[(272,392),(275,383),(300,365),(318,360),(316,348),(305,340),(301,320),(300,3
 gM=[(30,392),(31,370),(35,340),(40,320),(52,298),(68,284),(90,276),(110,274),(135,280),(150,293),(160,310),(172,317),(165,320),(169,340),(168,355),(170,365),(163,375),(163,392)]
 gK=[(172,420),(173,410),(178,395),(190,380),(198,374),(225,374),(245,380),(258,390),(270,400),(274,425)]
 gE=[(313,392),(318,384),(340,372),(362,361),(360,350),(350,340),(345,325),(345,313),(337,305),(338,292),(332,281),(342,268),(355,252),(375,243),(400,233),(415,230),(428,240),(440,246),(452,258),(463,270),(458,280),(463,290),(457,300),(456,325),(448,345),(441,350),(440,360),(458,365),(475,385),(490,392)]
+nM=[(56,400),(60,380),(63,360),(66,345),(72,325),(82,310),(90,298),(105,288),(125,281),(140,278.5),(160,281.5),(180,291),(196,301),(210,306),(212,318),(216,330),(218,345),(214,352),(216,362),(222,372),(214,378),(213,400)]
+nN=[(278,400),(296,388),(287,374),(285,362),(289,353),(284,335),(285,322),(287,312),(288,300),(293,285),(302,270),(315,258),(335,248),(354,244),(375,247),(395,258),(408,270),(418,287),(422,305),(424,325),(423,340),(414,356),(409,372),(402,387),(412,391),(428,402)]
 X=np.arange(W); seat=np.interp(X,np.array([0,8,18,35,55,125,250,440,465,482,492,499])*S,np.array([420,404,395,389,387.5,387,387,388,390,395,404,420])*S); edge=np.interp(X,[0,768,1535],[2005,1975,2000])
 E1=e.astype(np.float32)
-for nme,d,sg in (('f1','04-sino-ang-kasama-ko',[fM,fE]),('g1','05-ang-unang-pasahero',[gM,gK,gE])):
-    a=cv2.imread(R+f'{d}/frames/{nme}_v1.png'); m=np.maximum(cut(a,sg),np.clip((yy-seat[None])/5+.5,0,1)); cv2.imwrite(nme+'_m.png',(m*255).astype(np.uint8)); m=m[...,None]
+for nme,d,sg in (('e1','',[nM,nN]),('f1','04-sino-ang-kasama-ko',[fM,fE]),('g1','05-ang-unang-pasahero',[gM,gK,gE])):
+    a=cv2.imread(f'../oldfinal/{nme}.png'); m=np.maximum(cut(a,sg),np.clip((yy-seat[None]-(6 if nme=='e1' else 0))/5+.5,0,1)); cv2.imwrite(nme+'_m.png',(m*255).astype(np.uint8)); m=m[...,None]
     o=P*(1-m)+a*m; b=np.clip((yy-edge[None])/10,0,1)[...,None]; o=o*(1-b)+E1*b; cv2.imwrite(nme+'_f.png',o.clip(0,255).astype(np.uint8))
-cv2.imwrite('sheet.png',np.hstack([cv2.resize(cv2.imread(q+'.png')[500:1650],(960,719),interpolation=cv2.INTER_AREA) for q in ('f1_f','g1_f')]))
+cv2.imwrite('sheet.png',np.hstack([cv2.resize(cv2.imread(q+'.png')[500:1650],(960,719),interpolation=cv2.INTER_AREA) for q in ('e1_f','f1_f')]))
