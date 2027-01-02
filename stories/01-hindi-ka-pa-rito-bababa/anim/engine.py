@@ -28,6 +28,7 @@ CALM = ("c5b", "e1", "f1", "g1")      # talks in the jeep: the camera does not t
 MIRROR = set()      # pictures shown the other way round (Episodes 3-5: Mia sits on the left of who she talks to)
 
 class Scene:
+    name = None; flip = False        # scenes built without a picture file have no name
     def __init__(s, name, windows=(), solid=(), occ=(), vp=(360, 400), flow=1, speed=.8, blue=14, blobs=(), hand=None, hide=(), eyes=(), mouth=None, lamp=None, rain=1., signs=(), mode="flow", med=15):
         im = cv2.imread(next(p for p in (f"{d}/{name}{'_m' if name in MIRROR else ''}.png" for d in FINALS) if os.path.exists(p)))
         for q, o in signs: im = np.asarray(paint(Image.fromarray(im[..., ::-1]), [(x*K, y*K) for x, y in q], "ink", **o))[..., ::-1].copy()
