@@ -16,6 +16,6 @@ def make(src, out, ep, lines, crop, top=1200, wide=900, plain=None):   # plain =
 Y, WH = (255, 205, 60), (255, 255, 255)
 make("01-hindi-ka-pa-rito-bababa/frames/final/c1b.png", "ep1_thumbnail.jpg", 1, [("10 TAON NANG", WH), ("PATAY", Y), ("ANG DRAYBER", WH)], (0, 0, 716))
 make("02-sino-ang-nagbayad/frames/final/d1.png", "ep2_thumbnail.jpg", 2, [("SINO ANG", WH), ("NAGBAYAD?", Y)], (8, 88, 666), 1416, 800)
-make("03-sino-ang-magmamaneho/frames/final/e1.png", "ep3_thumbnail.jpg", 3, [("SINO ANG", WH), ("MAGMAMANEHO?", Y)], (30, 137, 640), 1370, 940)
+make("03-sino-ang-magmamaneho/frames/final/e1.png", "ep3_thumbnail.jpg", 3, [("SINO ANG", WH), ("MAGMAMANEHO?", Y)], (30, 137, 640), 1370, 940, "03-sino-ang-magmamaneho/frames/e1_v1.png")
 make("04-sino-ang-kasama-ko/frames/final/f0.png", "ep4_thumbnail.jpg", 4, [("SINO ANG", WH), ("KASAMA KO?", Y)], (70, 150, 610), 1370, 940)
 make("05-ang-unang-pasahero/frames/final/g1.png", "ep5_thumbnail.jpg", 5, [("SINO ANG", WH), ("BATANG ITO?", Y)], (25, 90, 666), 1370, 940, "05-ang-unang-pasahero/frames/g1_v1.png")
